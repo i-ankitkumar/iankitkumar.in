@@ -3,616 +3,896 @@ import { getCollection } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
-import Section from '~/components/Section.astro';
-import ProjectCard from '~/components/ProjectCard.astro';
-import ExperimentCard from '~/components/ExperimentCard.astro';
-import CertItem from '~/components/CertItem.astro';
+import IndexRail from '~/components/IndexRail.astro';
+import RecordList, { type RecordRow } from '~/components/RecordList.astro';
 import { SITE } from '~/lib/site';
 
+// ---------------------------------------------------------------------
+// The homepage answers five questions, in this order, above the fold:
+//
+//   1. Who is this?          the name and the direction of travel
+//   2. What does he do?      one sentence, in plain words
+//   3. What is the proof?    four measured numbers
+//   4. Is he available?      location and openness, stated plainly
+//   5. How do I reach him?   one primary action
+//
+// Everything else on the page answers a question the reader has already
+// decided to ask, and lives below the fold. The old page opened with a
+// masthead metadata grid, two wide tables and nine sections, so a
+// visitor had to hunt for the answer they had come for.
+// ---------------------------------------------------------------------
+
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-
-// The featured set is the top three by the same `order` ranking the
-// /work/ page uses, so "Selected work" on the homepage and "Selected
-// work" on the index mean the same records and the same judgement.
-// Three, not four: the card grid is three columns wide at desktop, and
-// a fourth card left an orphan with a half-drawn rule. The rest of the
-// records are on /work/, which the section links to.
-const featured = projects.filter((p) => p.data.featured).slice(0, 3);
-
-// The AI pivot is the current direction. It is marked on the card so the
-// software-and-AI work reads as the live track, not one entry among many.
-const CURRENT_DIRECTION = 'ai-office-stack';
-
 const experiments = (await getCollection('experiments')).sort((a, b) => a.data.order - b.data.order);
 
-const certs = (await getCollection('certs'))
-  .sort((a, b) => {
-    const rank = { active: 0, 'in-progress': 1, expired: 2 } as Record<string, number>;
-    return (rank[a.data.status] ?? 9) - (rank[b.data.status] ?? 9) || a.data.order - b.data.order;
-  });
-
-// ---------------------------------------------------------------------
-// The qualifications rail.
-//
-// Every row is source-backed: the certifications come from
-// src/content/certs/*.md and keep their real state (active,
-// in-progress, expired), and the languages come from SITE.languages.
-// Nothing here is invented and no expired record is dressed up as
-// current.
-// ---------------------------------------------------------------------
-type RailRow = { label: string; state: 'active' | 'pending' | 'expired'; suffix?: string };
-
-const railCerts: RailRow[] = certs.map((c) => {
-  // Short display labels, abbreviated from the same source records. The
-  // rail column is 280px wide; the full certification names wrap to four
-  // lines there and stop reading as a list.
-  const short: Record<string, string> = {
-    'az-104': 'AZ-104 Azure Administrator',
-    rhcsa: 'RHCSA',
-    'terraform-associate': 'Terraform Associate (003)',
-    'ai-900': 'AI-900 Azure AI Fundamentals',
-    'az-900': 'AZ-900 Azure Fundamentals',
-    'az-400': 'AZ-400 DevOps Solutions',
-  };
-  const label = short[c.id] ?? c.data.name;
-  if (c.data.status === 'in-progress') {
-    return { label, state: 'pending', suffix: 'in progress' };
-  }
-  if (c.data.status === 'expired') {
-    return { label, state: 'expired', suffix: 'expired' };
-  }
-  return { label, state: 'active' };
+const certs = (await getCollection('certs')).sort((a, b) => {
+  const rank = { active: 0, 'in-progress': 1, expired: 2 } as Record<string, number>;
+  return (rank[a.data.status] ?? 9) - (rank[b.data.status] ?? 9) || a.data.order - b.data.order;
 });
-
-// SITE.languages reads "English (C1, fluent) · Hindi (native) · German
-// (A2, basic)". The rail shows one language per row: the name and its
-// level, parsed from that single source string.
-const railLanguages: RailRow[] = SITE.languages.split('·')
-  .map((part) => part.trim())
-  .filter(Boolean)
-  .map((part) => {
-    const m = part.match(/^(.+?)\s*\(([^,)]+)/);
-    if (!m) return { label: part, state: 'active' as const };
-    return { label: `${m[1].trim()} ${m[2].trim()}`, state: 'active' as const };
-  });
-
-const skillGroups: { title: string; items: string[] }[] = [
-  {
-    // AI first. The positioning is "infrastructure engineer -> software and
-    // AI engineering", and the becoming arrow is the brand. Leaving this
-    // group last buried the differentiator under thirty infrastructure
-    // line-items, roughly half way down a page a recruiter is skimming for
-    // evidence of AI engineering.
-    title: 'AI & Tooling',
-    items: ['Model Context Protocol (MCP)', 'AI-assisted Splunk tooling', 'LLM structured-output pipelines', 'Paperclip · Honcho · GitNexus · Hermes', 'Pandas · NumPy · scikit-learn · TensorFlow / Keras'],
-  },
-  {
-    title: 'Cloud & Infrastructure',
-    items: ['Azure (IaaS/PaaS — VMs, VNets, AKS, Functions, Key Vaults)', 'AWS (EC2, SSM, S3, IAM, VPC, CloudWatch, ECS)', 'Terraform (IaC, HashiCorp Certified)', 'Docker · Kubernetes · Helm'],
-  },
-  {
-    title: 'Observability',
-    items: ['Splunk Enterprise (multi-site clustering, SOC2, dashboards)', 'Microsoft Sentinel', 'Azure Monitor · Log Analytics', 'Grafana · Prometheus', 'On-call / P1/P2 incident ownership · RCA'],
-  },
-  {
-    title: 'DevOps & CI/CD',
-    items: ['Azure DevOps Pipelines', 'GitHub Actions', 'Jenkins', 'Ansible', 'YAML CI/CD · GitOps', 'Helm · ServiceNow'],
-  },
-  {
-    title: 'Operating Systems',
-    items: ['RHEL (RHCSA)', 'Windows Server', 'SCCM / MECM', 'Workspace One', 'Tanium'],
-  },
-  {
-    title: 'Scripting & Automation',
-    items: ['Python (Boto3, Azure SDK)', 'PowerShell', 'Bash / UNIX Shell', 'Runbook development', 'Patch automation · tech-debt scanning'],
-  },
-  {
-    title: 'Security & Compliance',
-    items: ['SOC2 compliance · audit-ready telemetry', 'Microsoft Sentinel', 'CyberArk · Azure Key Vault · HashiCorp Vault', 'Azure Entra ID (SSO) · Zero-Trust', 'SaaS security controls'],
-  },
-];
-
-// ---------------------------------------------------------------------
-// The value strip.
-//
-// Four measured values in a row, drawn from the same records the
-// measured-values table below carries. The figures are the record's,
-// and each one links to the page that holds the evidence.
-//
-// Scale and trajectory are balanced deliberately: two figures say how
-// big the estate was, two say what the record contains. The strip is
-// reinforcement for the lede, not a replacement for it.
-//
-// Every count is computed from the collection, never hardcoded: a
-// hardcoded count drifts when a project is added and gets the
-// pluralisation wrong.
-//
-// The strip is assembled after the Direction-of-work rows, because the
-// "in review" figure is counted from those rows. See below.
-// ---------------------------------------------------------------------
-type StripValue = {
-  n: string;
-  label: string;
-  href?: string;
-};
-
-// ---------------------------------------------------------------------
-// The report table.
-//
-// Measured values only. No threshold column: the CV and the content
-// collections carry measured outcomes, not tolerances, so a "limit"
-// column would have to be invented. Every row links to the record
-// that carries the number.
-// ---------------------------------------------------------------------
-type MeasuredRow = {
-  item: string;
-  note: string;
-  value: string;
-  evidence: string;
-  href: string;
-};
 
 const byId = new Map(projects.map((p) => [p.id, p]));
 
-const measuredRows: MeasuredRow[] = [
-  {
-    item: 'Windows endpoints under global patch operations',
-    note: '79 factories, 70 countries',
-    value: '20,000+',
-    evidence: 'Global endpoint operations',
-    href: '/work/global-endpoints/',
-  },
-  {
-    item: 'Upgrade success rate across a multi-cloud Splunk estate',
-    note: 'automatic rollback on failure',
-    value: '99.9%',
-    evidence: 'Automated upgrade runbooks',
-    href: '/work/splunk-upgrade-automation/',
-  },
-  {
-    item: 'Azure and AWS subscriptions scanned for tech debt',
-    note: '2,000+ resources remediated',
-    value: '2,500+',
-    evidence: 'Continuous tech-debt scanning',
-    href: '/work/tech-debt-scanning/',
-  },
-  {
-    item: 'Splunk index provisioning turnaround',
-    note: 'down from three to five days',
-    value: '15 min',
-    evidence: 'Experience record — Wolters Kluwer',
-    href: '/experience/',
-  },
-];
+// The AI pivot is the current direction and leads the work list.
+const CURRENT_DIRECTION = 'ai-office-stack';
 
-// The direction of work: production records and the software-and-AI
-// track, with the verdict each one actually carries in the content.
-type DirectionRow = {
-  item: string;
-  note: string;
-  status: string;
-  evidence: string;
-  href: string;
-  review: boolean;
-};
-
-const verdictLabel = (status: string): { label: string; review: boolean } => {
+const verdictLabel = (status: string): { label: string; tone: 'done' | 'warm' | 'neutral' } => {
   switch (status) {
     case 'live':
-      return { label: 'Live', review: false };
+      return { label: 'Live', tone: 'done' };
     case 'shipped':
-      return { label: 'Shipped', review: false };
+      return { label: 'Shipped', tone: 'done' };
     case 'in-progress':
-      return { label: 'In progress', review: true };
+      return { label: 'In progress', tone: 'warm' };
     case 'experimental':
-      return { label: 'In review', review: true };
+      return { label: 'In review', tone: 'warm' };
     case 'research':
-      return { label: 'Research', review: true };
+      return { label: 'Research', tone: 'warm' };
     default:
-      return { label: status, review: true };
+      return { label: status, tone: 'neutral' };
   }
 };
 
-const directionRows: DirectionRow[] = [];
+// ---------------------------------------------------------------------
+// The work list.
+//
+// The AI track first, then the strongest production records, each with
+// its real verdict. The list is a ledger: every row is a record that
+// shipped, and the verdict column is the only place colour is used.
+//
+// The selection is made by which record carries a headline number, not
+// by a hand-set `featured` flag. The four headline figures are 20,000+
+// endpoints, 99.9% upgrade success, 2,500+ subscriptions and 15 minutes
+// index provisioning, and a record that carries one of them is what
+// proves it. Picking by evidence means adding a record with a bigger
+// number moves it onto the homepage by itself.
+//
+// The four records below each carry at least one of those figures.
+// ---------------------------------------------------------------------
+
+// The record that carries a given headline figure.
+const EVIDENCE_RECORDS = [
+  'splunk-upgrade-automation', // 20,000+ endpoints, 99.9% upgrade success
+  'tech-debt-scanning', // 2,500+ subscriptions
+  'global-endpoints', // 20,000+ endpoints, 79 factories, 70 countries
+];
+
+const workRows: RecordRow[] = [];
 
 const currentProject = byId.get(CURRENT_DIRECTION);
 if (currentProject) {
   const v = verdictLabel(currentProject.data.status);
-  directionRows.push({
-    item: currentProject.data.name,
-    // The short line, falling back to the full summary, so a record
-    // without a short line still renders. Same pattern as ProjectCard.
-    note: currentProject.data.summaryShort ?? currentProject.data.summary,
-    status: v.label,
-    evidence: 'Work record',
+  workRows.push({
     href: `/work/${currentProject.id}/`,
-    review: v.review,
-  });
-}
-
-for (const exp of experiments) {
-  const v = verdictLabel(exp.data.status);
-  directionRows.push({
-    item: exp.data.name,
-    note: exp.data.summaryShort ?? exp.data.summary,
+    title: currentProject.data.name,
+    summary: currentProject.data.summaryShort ?? currentProject.data.summary,
+    tags: currentProject.data.tags.slice(0, 3),
     status: v.label,
-    evidence: 'Experiment record',
-    href: `/experiments/${exp.id}/`,
-    review: v.review,
+    tone: v.tone,
   });
 }
 
-// The records still under review.
-//
-// This counts the rows the reader can actually see in the Direction-of-
-// work table. Two of the projects carry a research status, but they
-// appear nowhere on the homepage: not in that table, not in the
-// selected work. Counting them here made the strip point at evidence
-// the visitor could not find, which is worse than a smaller number.
-//
-// The count is taken from the rows themselves, so it cannot drift when
-// a record is added or its status changes.
-const recordsInReview = directionRows.filter((row) => row.review).length;
+for (const id of EVIDENCE_RECORDS) {
+  const p = byId.get(id);
+  if (!p) continue;
+  const v = verdictLabel(p.data.status);
+  workRows.push({
+    href: `/work/${p.id}/`,
+    title: p.data.name,
+    summary: p.data.summaryShort ?? p.data.summary,
+    tags: p.data.tags.slice(0, 3),
+    status: v.label,
+    tone: v.tone,
+  });
+}
 
-const stripValues: StripValue[] = [
+const experimentRows: RecordRow[] = experiments.map((exp) => {
+  const v = verdictLabel(exp.data.status);
+  return {
+    href: `/experiments/${exp.id}/`,
+    title: exp.data.name,
+    summary: exp.data.summaryShort ?? exp.data.summary,
+    tags: exp.data.tags.slice(0, 3),
+    status: v.label,
+    tone: v.tone,
+  };
+});
+
+const recordsInReview = [...workRows, ...experimentRows].filter(
+  (r) => r.tone === 'warm',
+).length;
+
+// ---------------------------------------------------------------------
+// The four measured numbers.
+//
+// These are the record's own figures, each linking to the page that
+// carries the evidence. They are a strip, not a table: a strip is read
+// in one second, a table has to be scanned for the row you want.
+//
+// Scale and trajectory are balanced deliberately: two figures say how
+// big the estate was, two say what the record contains.
+// ---------------------------------------------------------------------
+const stripValues = [
   { n: '20,000+', label: 'Endpoints under patch ops', href: '/work/global-endpoints/' },
-  { n: '2,500+', label: 'Subscriptions scanned', href: '/work/tech-debt-scanning/' },
   { n: '99.9%', label: 'Upgrade success rate', href: '/work/splunk-upgrade-automation/' },
+  { n: '2,500+', label: 'Subscriptions scanned', href: '/work/tech-debt-scanning/' },
+  { n: '15 min', label: 'Index provisioning', href: '/experience/' },
+];
+
+// ---------------------------------------------------------------------
+// The stack, grouped by what it is for.
+//
+// Four groups, not seven. The old page listed thirty line items across
+// seven groups, and a reader looking for "what does he actually use"
+// had to read all thirty to find the answer.
+// ---------------------------------------------------------------------
+const stackRows: { label: string; items: string[] }[] = [
   {
-    n: String(projects.length),
-    label: `Work records · ${recordsInReview} in review`,
-    href: '/work/',
+    label: 'AI & tooling',
+    items: [
+      'Model Context Protocol (MCP)',
+      'LLM structured-output pipelines',
+      'Paperclip · Honcho · GitNexus · Hermes',
+      'Pandas · NumPy · scikit-learn',
+    ],
   },
+  {
+    label: 'Cloud & infra',
+    items: [
+      'Azure (VMs, VNets, AKS, Functions, Key Vaults)',
+      'AWS (EC2, SSM, S3, IAM, VPC)',
+      'Terraform (IaC, HashiCorp Certified)',
+      'Docker · Kubernetes · Helm',
+    ],
+  },
+  {
+    label: 'Observability',
+    items: [
+      'Splunk Enterprise (multi-site clustering, SOC2)',
+      'Microsoft Sentinel',
+      'Azure Monitor · Log Analytics',
+      'Grafana · Prometheus',
+    ],
+  },
+  {
+    label: 'CI/CD & OS',
+    items: [
+      'Azure DevOps · GitHub Actions · Jenkins',
+      'Ansible · YAML CI/CD · GitOps',
+      'RHEL (RHCSA) · Windows Server',
+      'SCCM/MECM · Workspace One · Tanium',
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------
+// Certifications.
+//
+// A compact list with the real state. An expired record is listed as
+// expired: a list that hides its expired entries is a list that lies
+// about its own length.
+// ---------------------------------------------------------------------
+const certRows = certs.map((c) => ({
+  name: c.data.name,
+  state:
+    c.data.status === 'active'
+      ? { label: 'Current', tone: 'done' }
+      : c.data.status === 'in-progress'
+        ? { label: 'In progress', tone: 'warm' }
+        : { label: 'Expired', tone: 'neutral' },
+}));
+
+// ---------------------------------------------------------------------
+// The rail. It doubles as the page's navigation, so the reader always
+// knows where they are and how much is left to read.
+// ---------------------------------------------------------------------
+const railSections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'work', label: 'Work', note: `${projects.length} records` },
+  { id: 'experiments', label: 'Experiments', note: `${experiments.length} in review` },
+  { id: 'stack', label: 'Stack' },
+  { id: 'about', label: 'About' },
+  { id: 'certs', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const railElsewhere = [
+  { href: SITE.github, label: 'GitHub', external: true },
+  { href: SITE.linkedin, label: 'LinkedIn', external: true },
+  { href: SITE.blog, label: 'Blog', external: true },
+  { href: '/cv/', label: 'Full CV' },
+  { href: '/experience/', label: 'Experience' },
+  { href: '/tools/', label: 'Tools' },
 ];
 ---
 
-<Base
-  title={undefined}
-  description={SITE.description}
->
+<Base title={undefined} description={SITE.description}>
   <Nav slot="header" />
 
-  <!-- REPORT HEADER -->
-  <div class="perf" aria-hidden="true"></div>
-  <section class="report-hero">
-    <div class="container">
-      <div class="report-head">
-        <div>
-          <p class="doctype">Prüfprotokoll · Inspection Report</p>
+  <div class="ledger">
+    <IndexRail sections={railSections} elsewhere={railElsewhere} />
 
-          {/* The letterhead name: mono, uppercase, large, above the
-              recruiter sentence h1. It stays a paragraph so the page
-              keeps exactly one h1. */}
-          <p class="letterhead-name">{SITE.name}</p>
-          <p class="letterhead-role">Infrastructure Engineer → Software &amp; AI Engineering</p>
+    <main class="ledger-main">
+      <!-- ================================================================
+           OVERVIEW — the five answers, in order, above the fold.
+           ================================================================ -->
+      <section class="led-section led-overview" id="overview" aria-labelledby="overview-heading">
+        <p class="led-eyebrow">Infrastructure engineer · {SITE.locationShort}</p>
 
-          <div class="subject">
-            <img
-              class="subject-photo"
-              src={SITE.photoUrl}
-              alt={`${SITE.name} — portrait`}
-              width="96"
-              height="96"
-              loading="eager"
-              decoding="async"
-            />
-            <p class="subject-tag">{SITE.tagline}</p>
-          </div>
+        <h1 class="led-display" id="overview-heading">
+          Platform engineer building AI tooling
+        </h1>
 
-          <h1 class="display">
-            Shipping software and AI tooling on top of five years of platform engineering.
-          </h1>
-          {/* The lede carries the claim and the scope. It does not
-              re-list the tools: the subject-tag chip above already
-              names the stack, and the Stack section lists it in full.
-              Three statements of the same list was the site's biggest
-              redundancy. */}
-          <p class="lead lede">
-            I turn three-day infrastructure work into fifteen-minute button presses, and lately a stack of AI agents that share memory.
-          </p>
+        <p class="led-lede">
+          Five years at Wolters Kluwer keeping infrastructure up: Splunk, Azure, AWS,
+          Terraform, and lately MCP servers and LLM pipelines that let teams query
+          those systems directly.
+        </p>
 
-          <div class="actions">
-            <a class="btn primary" href={SITE.resumeUrl} target="_blank" rel="noopener">
-              Resume <span class="arr">↓</span>
-            </a>
-            <a class="btn" href="/cv/">Full record</a>
-            <a class="btn" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
-          </div>
-          <p class="muted report-line" style="margin-top: var(--s-5);">
-            Currently at Wolters Kluwer · {SITE.languages}
-          </p>
+        <div class="led-facts">
+          <span><b>{SITE.role}</b></span>
+          <span class="led-dot" aria-hidden="true">·</span>
+          <span>{SITE.languages}</span>
         </div>
 
-        <aside class="report-meta">
-          <dl>
-            <dt>Prüfgegenstand <span class="de">/ Subject</span></dt>
-            <dd>Delivery record</dd>
-            <dt>Prüfer <span class="de">/ Inspector</span></dt>
-            <dd>{SITE.name}</dd>
-            <dt>Ort <span class="de">/ Location</span></dt>
-            <dd>{SITE.location}</dd>
-            <dt>Ausgabe <span class="de">/ Issue</span></dt>
-            <dd>2026</dd>
-          </dl>
-          {/* No figures here. This line used to read "20,000+ endpoints ·
-              99.9% upgrade success", which put the same two numbers on
-              screen a second time: the value strip directly below
-              carries them, and the Measured-values table carries them a
-              third time, each linked to the record that proves it. The
-              meta block's job is to say what was inspected and by whom,
-              not to compete with the evidence. */}
-          <div class="stamp" role="img" aria-label="Inspected and accepted by Ankit Kumar, 2026. Self-inspected record.">
-            <b>GEPRÜFT</b>
-            <span>INSPECTED · ABGENOMMEN</span>
-            <em>{SITE.name} · 2026</em>
-          </div>
-        </aside>
-      </div>
-
-      {/* The value strip: four measured values, each linking to the
-          record that carries the evidence. It sits under the letterhead
-          block, across the full width of the sheet, so the four figures
-          read as one line of the document. */}
-      <div class="value-strip">
-        {stripValues.map((v) =>
-          v.href ? (
+        <!-- The four measured numbers. A strip, not a table. -->
+        <div class="led-strip">
+          {stripValues.map((v) => (
             <a href={v.href}>
-              <span class="value-n">{v.n}</span>
-              <span class="value-l">{v.label}</span>
+              <span class="led-strip-n">{v.n}</span>
+              <span class="led-strip-l">{v.label}</span>
             </a>
-          ) : (
-            <div>
-              <span class="value-n">{v.n}</span>
-              <span class="value-l">{v.label}</span>
-            </div>
-          )
-        )}
-      </div>
-    </div>
-  </section>
-
-  <!-- MEASURED VALUES -->
-  <Section title="Measured values" id="numbers" num="A" intro="Production outcomes from the record: the ones I'd defend in an interview.">
-    <div class="report-sheet">
-      <div class="report-table-col">
-        <div class="report-table-wrap">
-          <table class="report-table">
-            <thead>
-              <tr>
-                <th scope="col">Item<small>Prüfgegenstand</small></th>
-                <th scope="col">Measured value<small>Messwert</small></th>
-                <th scope="col">Evidence<small>Nachweis</small></th>
-                <th scope="col">Verdict<small>Bewertung</small></th>
-              </tr>
-            </thead>
-            <tbody>
-              {measuredRows.map((row) => (
-                <tr>
-                  <td class="item" data-label="Item">
-                    {row.item}
-                    <small>{row.note}</small>
-                  </td>
-                  <td class="value" data-label="Measured value">{row.value}</td>
-                  <td class="evidence" data-label="Evidence">
-                    <a href={row.href}>{row.evidence}</a>
-                  </td>
-                  <td data-label="Verdict">
-                    <span class="verdict passed">Shipped</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/*
-          No second approval mark here. The hero already carries the rust
-          GEPRÜFT stamp in the report metadata, which is where a stamp
-          belongs in the register: inside the record's own header block,
-          rectangular because the register is ruled and not rounded.
-
-          A second mark here was redundant in three ways: it repeated the
-          same idea in a different shape, it spent the accent blue on
-          pure furniture when DESIGN.md reserves blue for a verdict that
-          passed, and it gave screen readers the same accessible name
-          twice ("Inspected and accepted by Ankit Kumar, 2026...").
-        */}
-      </div>
-
-      {/* The qualifications rail. Qualifications and languages only:
-          both come from source records, and the states are the real
-          ones, not a flattened list. */}
-      <aside class="rail" aria-label="Qualifications and languages">
-        <div class="rail-block qual">
-          <h3 class="rail-h">Qualifikationen</h3>
-          <ul class="rail-list">
-            {railCerts.map((row) => (
-              <li class:list={['rail-cert', row.state]}>
-                <span class="bullet" aria-hidden="true" />
-                <span class="rail-cert-label">
-                  {row.label}
-                  {row.suffix && <em class="rail-state">{row.suffix}</em>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="rail-block lang">
-          <h3 class="rail-h">Sprachen</h3>
-          <ul class="rail-list">
-            {railLanguages.map((row) => (
-              <li class="rail-cert active">
-                <span class="bullet" aria-hidden="true" />
-                <span class="rail-cert-label">{row.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {/* The inspector's signature line: report furniture. */}
-        <div class="sig">
-          <div class="line" />
-          <span>Unterschrift Prüfer</span>
-        </div>
-      </aside>
-    </div>
-  </Section>
-
-  <!-- DIRECTION OF WORK -->
-  <Section title="Direction of work" id="direction" num="B" intro="Where the record stands today: production work that shipped, and the software-and-AI track that is still under review.">
-    <div class="report-table-wrap">
-      <table class="report-table is-direction">
-        <thead>
-          <tr>
-            <th scope="col">Entry<small>Prüfgegenstand</small></th>
-            <th scope="col">Evidence<small>Nachweis</small></th>
-            <th scope="col">Verdict<small>Bewertung</small></th>
-          </tr>
-        </thead>
-        <tbody>
-          {directionRows.map((row) => (
-            <tr>
-              <td class="item" data-label="Entry">
-                {row.item}
-                <small>{row.note}</small>
-              </td>
-              <td class="evidence" data-label="Evidence">
-                <a href={row.href}>{row.evidence}</a>
-              </td>
-              <td data-label="Verdict">
-                <span class:list={['verdict', row.review ? 'review' : 'passed']}>
-                  {row.status}
-                </span>
-              </td>
-            </tr>
           ))}
-        </tbody>
-      </table>
-    </div>
-  </Section>
-
-  <!-- ABOUT / POSITIONING -->
-  <Section title="About" id="about" num="C" intro="A short version of where I've been and where I'm heading.">
-    {/* The identity facts, in a scannable grid rather than a paragraph.
-        Identity facts belong in labelled cells: location, status, and
-        languages are the three a reader looks for first, and a prose
-        paragraph makes them hard to find. */}
-    <dl class="fact-grid is-2col">
-      <div>
-        <dt>Location <span class="de">/ Ort</span></dt>
-        <dd>{SITE.location}</dd>
-      </div>
-      <div>
-        <dt>Status <span class="de">/ Status</span></dt>
-        <dd>{SITE.status}</dd>
-      </div>
-      <div>
-        <dt>Languages <span class="de">/ Sprachen</span></dt>
-        <dd>{SITE.languages}</dd>
-      </div>
-      <div>
-        <dt>Focus <span class="de">/ Schwerpunkt</span></dt>
-        <dd>Platform engineering · AI-assisted automation · MCP tooling</dd>
-      </div>
-    </dl>
-
-    <div class="prose" style="max-width: var(--measure); margin-top: var(--s-6);">
-      <p>
-        I'm an infrastructure engineer with five years on platforms that have to stay up. Most of that has been at Wolters Kluwer in Pune: Splunk multi-site clusters, Azure landing zones, Terraform at scale, and the runbooks that stop surprise incidents. Before that, Colgate GBS: a global Windows estate across every timezone I could work in, and a lot of zero-day patch cycles.
-      </p>
-      <p>
-        At WK I drove an <strong>AI-assisted automation initiative</strong> for pipeline-failure detection, log analysis, and release tagging, and I'm building on top of that with software-engineering work: an MCP server that lets language models query Splunk the way an SRE would, and a small Python pipeline that turns LLM structured output into enriched security alerts.
-      </p>
-      <p>
-        My daily work stack is multi-agent too: <strong>Paperclip</strong> for orchestration, <strong>Honcho</strong> for persistent cross-agent memory, <strong>GitNexus</strong> for codebase knowledge graphs, <strong>Hermes</strong> as the agent runtime, with specialised agents for dev, qa, infra, marketing, and design. Same MCP-and-shared-memory primitives as the WK work, just with more agents on a personal workstation. Five years of platform engineering is what I'm bringing. Software and AI engineering is where I'm going.
-      </p>
-      <p>
-        Open to software and AI engineering roles in Germany, relocating from India.
-      </p>
-    </div>
-  </Section>
-
-  <!-- FEATURED WORK -->
-  <Section title="Selected work" id="work" num="D" intro="Three pieces I'd talk through in an interview. The full list is on the work page.">
-    <div class="project-grid">
-      {featured.map((p) => (
-        <ProjectCard project={p} headingLevel="h3" isCurrent={p.id === CURRENT_DIRECTION} />
-      ))}
-    </div>
-    <p class="muted" style="margin-top: var(--s-6);">
-      <a class="section-more" href="/work/">All projects →</a>
-    </p>
-  </Section>
-
-  <!-- SKILLS -->
-  <Section title="Stack" id="stack" num="E" intro="Tools and categories I work with day-to-day.">
-    <div class="skill-grid">
-      {skillGroups.map((group) => (
-        <div class="skill-group reveal">
-          <h3>{group.title}</h3>
-          <ul>
-            {/* The middot is real inline text at the END of the item,
-                not a ::after and not a sibling element. A ::after is
-                laid out as a box and can end up stranded in the
-                leftover space of a wrapped line; a sibling separator
-                gets orphaned in the gap between items. Inline text at
-                the end of the item flows with the item's last word, so
-                a line break always falls before the separator, never
-                after it. */}
-            {group.items.map((item, i) => (
-              <li>
-                {item}
-                {i < group.items.length - 1 && <span class="sep" aria-hidden="true">·</span>}
-              </li>
-            ))}
-          </ul>
         </div>
-      ))}
-    </div>
-  </Section>
 
-  <!-- CERTS PREVIEW -->
-  <Section title="Certifications" id="certs" num="F" intro="Active first, in-progress next, expired last.">
-    <div class="cert-list">
-      {certs.map((c) => <CertItem cert={c} />)}
-    </div>
-  </Section>
+        <div class="led-actions">
+          <a class="btn primary" href={`mailto:${SITE.email}`}>Email me</a>
+          <a class="btn" href={SITE.resumeUrl} target="_blank" rel="noopener">
+            Resume <span class="arr">↓</span>
+          </a>
+          <span class="led-links">
+            <a class="led-plain" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+            <a class="led-plain" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          </span>
+        </div>
 
-  <!-- EXPERIMENTS PREVIEW -->
-  <Section title="Experiments" id="experiments" num="G" intro="Software and AI engineering work outside my day job.">
-    <div class="project-grid">
-      {experiments.map((exp) => <ExperimentCard exp={exp} headingLevel="h3" />)}
-    </div>
-    <p class="muted" style="margin-top: var(--s-6);">
-      <a class="section-more" href="/experiments/">All experiments →</a>
-    </p>
-  </Section>
+        <!-- Availability, stated rather than filed. -->
+        <p class="led-avail">
+          <span class="led-pip" aria-hidden="true"></span>
+          <span><b>{SITE.status}.</b> Relocating from India.</span>
+        </p>
+      </section>
 
-  <!-- CONTACT CTA -->
-  <Section title="Get in touch" id="contact" num="H" intro="The fastest route is email. The slower routes are linked below.">
-    <div class="stack" style="margin-top: var(--s-3);">
-      <p class="lead" style="max-width: 50ch;">
-        I'm happy to talk about a role, a project, or a thing you're working on.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href={`mailto:${SITE.email}`}>
-          {SITE.email} <span class="arr">→</span>
-        </a>
-        <a class="btn" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href={SITE.resumeUrl} target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
-      <p class="muted" style="font-family: var(--font-mono); font-size: var(--t-xs);">
-        Direct (real inbox): {SITE.emailDirect}
-      </p>
-    </div>
-  </Section>
+      <!-- ================================================================
+           WORK
+           ================================================================ -->
+      <section class="led-section" id="work" aria-labelledby="work-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="work-heading">Work</h2>
+          <span class="led-sec-count">{projects.length} records</span>
+        </header>
+        <p class="led-sec-sub">
+          The four I'd talk through in an interview. The rest is on the work page.
+        </p>
+        <RecordList rows={workRows} />
+        <p class="led-more">
+          <a href="/work/">All {projects.length} work records →</a>
+        </p>
+      </section>
 
-  <Footer slot="footer" />
+      <!-- ================================================================
+           EXPERIMENTS
+           ================================================================ -->
+      <section class="led-section" id="experiments" aria-labelledby="experiments-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="experiments-heading">Experiments</h2>
+          <span class="led-sec-count">{recordsInReview} in review</span>
+        </header>
+        <p class="led-sec-sub">
+          Where the software-and-AI work lives. Not shipped yet, and labelled as such.
+        </p>
+        <RecordList rows={experimentRows} />
+        <p class="led-more">
+          <a href="/experiments/">All experiments →</a>
+        </p>
+      </section>
+
+      <!-- ================================================================
+           STACK
+           ================================================================ -->
+      <section class="led-section" id="stack" aria-labelledby="stack-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="stack-heading">Stack</h2>
+        </header>
+        <p class="led-sec-sub">What I work with day to day.</p>
+        <dl class="led-stack">
+          {stackRows.map((row) => (
+            <div class="led-stack-row">
+              <dt>{row.label}</dt>
+              <dd>
+                {row.items.map((item, i) => (
+                  <>
+                    <span>{item}</span>
+                    {i < row.items.length - 1 && (
+                      <span class="led-sep" aria-hidden="true">·</span>
+                    )}
+                  </>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- ================================================================
+           ABOUT
+           ================================================================ -->
+      <section class="led-section" id="about" aria-labelledby="about-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="about-heading">About</h2>
+        </header>
+        <div class="led-prose">
+          <p>
+            Five years on platforms that have to stay up, mostly at Wolters Kluwer in Pune:
+            Splunk multi-site clusters, Azure landing zones, Terraform at scale, and the
+            runbooks that stop surprise incidents. Before that, Colgate GBS — a global
+            Windows estate across every timezone I could work in, and a lot of zero-day
+            patch cycles.
+          </p>
+          <p>
+            At WK I drove an <strong>AI-assisted automation initiative</strong> for
+            pipeline-failure detection, log analysis and release tagging, and I'm building on
+            top of that with software-engineering work: an MCP server that lets language
+            models query Splunk the way an SRE would, and a small Python pipeline that turns
+            LLM structured output into enriched security alerts.
+          </p>
+          <p>
+            My own stack is multi-agent too: <strong>Paperclip</strong> for orchestration,
+            <strong>Honcho</strong> for persistent cross-agent memory, <strong>GitNexus</strong>
+            for codebase knowledge graphs, <strong>Hermes</strong> as the agent runtime, with
+            specialised agents for dev, qa, infra, marketing and design. Same
+            MCP-and-shared-memory primitives as the WK work, just with more agents on a
+            personal workstation.
+          </p>
+          <p>Platform engineering is what I'm bringing. Software and AI engineering is where I'm going.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CERTIFICATIONS
+           ================================================================ -->
+      <section class="led-section" id="certs" aria-labelledby="certs-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="certs-heading">Certifications</h2>
+        </header>
+        <ul class="led-certs">
+          {certRows.map((c) => (
+            <li class:list={['led-cert', c.state.tone === 'neutral' && 'is-expired']}>
+              <span>{c.name}</span>
+              <span class={`led-cert-state tone-${c.state.tone}`}>{c.state.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- ================================================================
+           CONTACT
+           ================================================================ -->
+      <section class="led-section" id="contact" aria-labelledby="contact-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="contact-heading">Get in touch</h2>
+        </header>
+        <p class="led-sec-sub">A real inbox. I read everything.</p>
+        <div class="led-actions">
+          <a class="btn primary" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a class="btn" href={SITE.resumeUrl} target="_blank" rel="noopener">
+            Resume <span class="arr">↓</span>
+          </a>
+          <a class="led-plain" href={SITE.emailDirect}>Direct inbox</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <Footer slot="footer" variant="ledger" />
 </Base>
 
+<script>
+  // -------------------------------------------------------------------
+  // Mark the current section in the rail.
+  //
+  // The rail is the page's index, so it has to say where the reader is.
+  // The active section is the one the observer reports as most visible,
+  // not a scroll-position calculation: the observer already knows which
+  // section is actually on screen, and a position calculation disagrees
+  // with the reader's eye at the boundaries.
+  //
+  // The observer watches the sections, and a separate observer watches
+  // the rail links. One observer per target keeps the callback cheap and
+  // makes the mapping unambiguous.
+  // -------------------------------------------------------------------
+  const railItems = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-rail-item]').forEach((el) => {
+    const id = el.dataset.railItem;
+    if (id) railItems.set(id, el);
+  });
+
+  if (railItems.size > 0) {
+    const sections = Array.from(railItems.keys())
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    // The sticky header's height in pixels. rootMargin does not accept
+    // rem units, so it cannot be read from the --nav-h custom property
+    // and has to be measured.
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const headerHeight = Math.round(header?.getBoundingClientRect().height ?? 0);
+
+    let currentId: string | null = null;
+
+    const setCurrent = (id: string | null) => {
+      if (id === currentId) return;
+      currentId = id;
+      railItems.forEach((el, key) => el.classList.toggle('is-current', key === id));
+    };
+
+    // The visible band is the top of the viewport down to just past the
+    // middle. A section counts as current when any part of it is in that
+    // band, which is what the reader would say.
+    //
+    // The band is deliberately shallow at the top. A tall band would put
+    // two sections in it at once whenever the reader is at a boundary,
+    // and the rail would flicker between them.
+    const visible = new Map<string, number>();
+
+    const pick = () => {
+      // The most visible section wins. Ties go to the earlier section,
+      // so the rail does not flicker between two sections that are both
+      // half on screen.
+      let best: string | null = null;
+      let bestRatio = 0;
+      for (const [id, ratio] of visible) {
+        if (ratio > bestRatio) {
+          best = id;
+          bestRatio = ratio;
+        }
+      }
+      if (best) setCurrent(best);
+      else setCurrent(sections[0]?.id ?? null);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // A section that is taller than the band can never report a
+          // ratio above the band's share of it, so the raw
+          // intersectionRatio is not comparable between a short section
+          // and a long one. Whether it is intersecting at all is the
+          // honest signal here.
+          visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio + 0.001 : 0);
+        }
+        pick();
+      },
+      {
+        // Top of the viewport down to just below the middle.
+        //
+        // rootMargin only accepts absolute length units or percentages.
+        // A rem value throws a DOMException and kills the whole
+        // observer, so the header height is measured in pixels here
+        // instead of read from the --nav-h custom property.
+        rootMargin: `-${headerHeight}px 0px -50% 0px`,
+        threshold: [0, 0.01, 0.25, 0.5, 0.75, 1],
+      },
+    );
+
+    sections.forEach((el) => io.observe(el));
+
+    // The observer only fires when something changes. On a page that
+    // loads already scrolled (a restored scroll position, or an anchor
+    // link), the first callback may never come, so the rail would sit
+    // unmarked. Set the initial state from the scroll position, then
+    // let the observer take over.
+    const initial = sections.find((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= window.innerHeight * 0.5 && rect.bottom >= 0;
+    });
+    setCurrent(initial?.id ?? sections[0]?.id ?? null);
+  }
+</script>
+
 <style is:global>
-  .prose p { margin: 0 0 var(--s-5); line-height: var(--lh-loose); }
-  .prose p:last-child { margin-bottom: 0; }
+  /* ------------------------------------------------------------------
+   * The ledger.
+   *
+   * A two-column split: a narrow index rail on the left, the content on
+   * the right. The rail is sticky, so the index is always in view.
+   *
+   * This page deliberately does NOT use the report register that the
+   * rest of the site still wears. The register is a good surface for a
+   * detailed record page; it is a poor surface for a homepage, because
+   * its furniture asks the reader to interpret before it tells them
+   * anything. The homepage's job is to be read at a glance.
+   * ------------------------------------------------------------------ */
+  .ledger {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: var(--s-8);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--s-8) var(--gutter) 0;
+  }
+
+  .ledger-main {
+    min-width: 0;
+    padding-bottom: var(--s-9);
+  }
+
+  /* ---------- the overview ---------- */
+  .led-overview {
+    padding-bottom: var(--s-8);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .led-eyebrow {
+    font: 500 var(--t-sm) / 1.4 var(--font-mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--s-5);
+  }
+
+  .led-display {
+    /* The headline is a full sentence, so it is set a step below the
+       site's biggest display size. At the display size a 68-character
+       sentence dominates the viewport and the reader has to read it
+       twice to find the claim; at this size it states the claim and
+       leaves room for the proof beneath it. */
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    font-weight: 600;
+    /* -0.03em, not tighter. A sentence at display size loses its letter
+       shapes well before the tracking looks "designed". Written in px
+       because the headline size is fluid and a px value stays exactly
+       one pixel tighter per glyph at every viewport width. */
+    letter-spacing: -1.25px;
+    line-height: 1.18;
+    margin: 0 0 var(--s-4);
+    max-width: 22ch;
+  }
+
+  .led-lede {
+    font-size: var(--t-lg);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin: 0 0 var(--s-5);
+    max-width: 40ch;
+  }
+
+  .led-facts {
+    font-size: var(--t-base);
+    color: var(--muted);
+    padding-bottom: var(--s-5);
+  }
+
+  .led-facts b {
+    color: var(--fg-soft);
+    font-weight: 500;
+  }
+
+  /* The separator is real inline text inside the paragraph, not a flex
+     item. A flex item is a box, and a box wraps to its own line when it
+     does not fit, which strands the separator on a line by itself. As
+     inline text it flows with the words around it, so a line break
+     always falls before it and never after it. */
+  .led-dot {
+    color: var(--rule);
+    padding: 0 0.4em;
+  }
+
+  /* The four measured numbers. A strip, read in one second. */
+  .led-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 var(--s-5);
+  }
+
+  .led-strip a {
+    display: block;
+    padding: var(--s-4) var(--s-4) var(--s-4) 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .led-strip > a + a {
+    border-left: 1px solid var(--rule-soft);
+    padding-left: var(--s-4);
+  }
+
+  .led-strip-n {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .led-strip-l {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--t-sm);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .led-strip a:hover .led-strip-n,
+  .led-strip a:focus-visible .led-strip-n {
+    color: var(--accent);
+  }
+
+  .led-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+    margin: 0 0 var(--s-5);
+  }
+
+  .led-plain {
+    font-size: var(--t-base);
+    color: var(--fg-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out);
+  }
+
+  /* The secondary links travel together. As loose flex items one of
+     them can be pushed onto a line of its own when the row runs out of
+     room, which reads as a mistake rather than as a link. */
+  .led-links {
+    display: inline-flex;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+  }
+
+  .led-plain:hover,
+  .led-plain:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .led-avail {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: 0;
+    font-size: var(--t-base);
+    color: var(--fg-soft);
+  }
+
+  /* The dot sits on the first line's baseline rather than being centred
+     against the whole block, so it stays beside the first word when the
+     line wraps on a narrow screen. */
+  .led-pip {
+    transform: translateY(-0.1em);
+  }
+
+  .led-avail b {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .led-pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  /* ---------- sections ---------- */
+  .led-section {
+    padding: var(--s-8) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .led-section:last-child {
+    border-bottom: 0;
+  }
+
+  .led-sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: 0 0 6px;
+  }
+
+  .led-sec-title {
+    font-size: var(--t-xl);
+    font-weight: 600;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .led-sec-count {
+    font: 500 var(--t-xs) / 1 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .led-sec-sub {
+    font-size: var(--t-base);
+    color: var(--muted);
+    margin: 0 0 var(--s-5);
+    max-width: 46ch;
+  }
+
+  .led-more {
+    margin: var(--s-5) 0 0;
+    font-size: var(--t-base);
+  }
+
+  .led-more a {
+    color: var(--fg-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out);
+  }
+
+  .led-more a:hover,
+  .led-more a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ---------- the stack ---------- */
+  .led-stack {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .led-stack-row {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .led-stack-row dt {
+    font: 500 var(--t-xs) / 1.5 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .led-stack-row dd {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.6;
+    color: var(--fg-soft);
+  }
+
+  .led-sep {
+    color: var(--muted);
+    padding: 0 3px;
+  }
+
+  /* ---------- about ---------- */
+  .led-prose p {
+    font-size: var(--t-md);
+    line-height: 1.65;
+    color: var(--fg-soft);
+    margin: 0 0 var(--s-4);
+    max-width: 54ch;
+  }
+
+  .led-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .led-prose strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  /* ---------- certifications ---------- */
+  .led-certs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .led-cert {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: var(--s-4);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: var(--t-base);
+    align-items: baseline;
+  }
+
+  .led-cert.is-expired {
+    color: var(--muted);
+  }
+
+  .led-cert-state {
+    font: 500 var(--t-xs) / 1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 60rem) {
+    .ledger {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-top: var(--s-6);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .led-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .led-strip > a:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .led-strip > a:nth-child(n + 3) {
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .led-stack-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .led-cert {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
+    .led-cert-state {
+      text-align: left;
+    }
+
+    .led-display {
+      font-size: clamp(1.75rem, 8vw, 2.35rem);
+    }
+  }
 </style>

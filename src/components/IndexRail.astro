@@ -1,0 +1,149 @@
+---
+/**
+ * The section index rail.
+ *
+ * A numbered list of the page's sections that doubles as the page's
+ * navigation, so the reader always knows where they are and how much
+ * is left. The current section is marked.
+ *
+ * The active state is computed from an IntersectionObserver in the page's
+ * script, not from the scroll position, because the observer already knows
+ * which section is actually on screen. A scroll-position calculation
+ * disagrees with the reader's eye at the boundaries.
+ */
+export interface Props {
+  sections: { id: string; label: string; note?: string }[];
+  elsewhere?: { href: string; label: string; external?: boolean }[];
+}
+
+const { sections, elsewhere = [] } = Astro.props;
+---
+
+<nav class="index-rail" aria-label="On this page">
+  <p class="rail-label">On this page</p>
+  <ol class="rail-list">
+    {sections.map((s, i) => (
+      <li data-rail-item={s.id}>
+        <a href={`#${s.id}`}>
+          <span class="rail-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="rail-text">
+            {s.label}
+            {s.note && <small>{s.note}</small>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+
+  {elsewhere.length > 0 && (
+    <>
+      <div class="rail-rule" aria-hidden="true"></div>
+      <p class="rail-label">Elsewhere</p>
+      <ul class="rail-list rail-list-plain">
+        {elsewhere.map((e) => (
+          <li>
+            <a
+              href={e.href}
+              target={e.external ? '_blank' : undefined}
+              rel={e.external ? 'noopener' : undefined}
+            >
+              <span class="rail-text">{e.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</nav>
+
+<style>
+  .index-rail {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--s-5));
+    align-self: start;
+  }
+
+  .rail-label {
+    font: 500 var(--t-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--s-3);
+  }
+
+  .rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: none;
+  }
+
+  .rail-list li {
+    margin: 0;
+  }
+
+  .rail-list a {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+    padding: 5px 0;
+    font-size: var(--t-base);
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .rail-list a:hover,
+  .rail-list a:focus-visible {
+    color: var(--fg);
+  }
+
+  /* The section number is real text, not a hairline decoration, so it
+     uses the muted text colour. --rule is a rule colour and fails
+     contrast as text on paper. */
+  .rail-num {
+    font: 500 var(--t-xs) / 1.6 var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .rail-text {
+    display: block;
+  }
+
+  .rail-text small {
+    display: block;
+    font-size: var(--t-xs);
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* The current section. Both the label and its number take the accent,
+     so the reader's eye lands on one line and knows where they are. */
+  .rail-list li.is-current a {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .rail-list li.is-current .rail-num {
+    color: var(--accent);
+  }
+
+  .rail-list-plain a {
+    font-size: var(--t-sm);
+  }
+
+  .rail-rule {
+    height: 1px;
+    background: var(--rule-soft);
+    margin: var(--s-5) 0;
+  }
+
+  @media (max-width: 60rem) {
+    .index-rail {
+      position: static;
+      display: none;
+    }
+  }
+</style>

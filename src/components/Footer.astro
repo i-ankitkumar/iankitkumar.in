@@ -1,15 +1,32 @@
 ---
 import { SITE } from '~/lib/site';
 
+export interface Props {
+  /**
+   * 'register' is the inspection-report footer, which every record page
+   * still wears. 'ledger' is the plain footer the homepage needs, so the
+   * page does not end by switching back into a different visual world.
+   */
+  variant?: 'register' | 'ledger';
+}
+
+const { variant = 'register' } = Astro.props;
+
 const year = new Date().getFullYear();
 const builtWith = ['Astro 5', 'TypeScript', 'Cloudflare Pages'];
 ---
 
-<footer class="site-footer">
+<footer class:list={['site-footer', variant === 'ledger' && 'is-ledger']}>
   <div class="container">
     <div class="footer-top">
-      <span class="doctype">Prüfprotokoll · Inspection Report</span>
-      <span class="footer-subject">{SITE.name} — {SITE.role}</span>
+      {variant === 'ledger' ? (
+        <span class="footer-subject">{SITE.name} — {SITE.role}</span>
+      ) : (
+        <>
+          <span class="doctype">Prüfprotokoll · Inspection Report</span>
+          <span class="footer-subject">{SITE.name} — {SITE.role}</span>
+        </>
+      )}
     </div>
     <div class="links">
       <a href={SITE.github} target="_blank" rel="noopener">GitHub</a>

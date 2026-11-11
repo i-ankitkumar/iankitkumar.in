@@ -1,0 +1,155 @@
+---
+/**
+ * A record list.
+ *
+ * The homepage's work and experiment lists. A ruled list of rows, not a
+ * grid of cards.
+ *
+ * Why a list and not a grid: a grid makes the reader hunt for the record
+ * they want, because every card is the same size and the eye has to scan
+ * all of them to find a match. A list puts the name, the one-line
+ * summary, the tags and the verdict on a single ruled row, so the whole
+ * set can be read in one pass down the page.
+ *
+ * The verdict sits in its own column at the right and is the only place
+ * colour is used on the row.
+ */
+export interface RecordRow {
+  href: string;
+  title: string;
+  summary: string;
+  tags?: string[];
+  status: string;
+  /** 'done' is a passed verdict, 'warm' is one still open, 'neutral' is neither. */
+  tone?: 'done' | 'warm' | 'neutral';
+  external?: boolean;
+}
+
+export interface Props {
+  rows: RecordRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<ul class="record-list">
+  {rows.map((row) => (
+    <li class="record-row">
+      <div class="record-main">
+        <h3 class="record-title">
+          <a
+            href={row.href}
+            target={row.external ? '_blank' : undefined}
+            rel={row.external ? 'noopener' : undefined}
+          >
+            {row.title}
+          </a>
+        </h3>
+        {row.summary && <p class="record-summary">{row.summary}</p>}
+        {row.tags && row.tags.length > 0 && (
+          <p class="record-tags">
+            {row.tags.map((t, i) => (
+              <>
+                <span>{t}</span>
+                {i < (row.tags?.length ?? 0) - 1 && (
+                  <span class="record-sep" aria-hidden="true">·</span>
+                )}
+              </>
+            ))}
+          </p>
+        )}
+      </div>
+      <span class={`record-status tone-${row.tone ?? 'neutral'}`}>{row.status}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .record-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .record-row {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: var(--s-4);
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: baseline;
+  }
+
+  .record-main {
+    min-width: 0;
+  }
+
+  .record-title {
+    font-size: var(--t-md);
+    font-weight: 600;
+    letter-spacing: -0.27px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+  }
+
+  .record-title a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .record-title a:hover,
+  .record-title a:focus-visible {
+    color: var(--accent);
+  }
+
+  .record-summary {
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .record-tags {
+    font-size: var(--t-sm);
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  .record-sep {
+    color: var(--muted);
+    padding: 0 2px;
+  }
+
+  .record-status {
+    font: 500 var(--t-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .tone-done {
+    color: var(--accent);
+  }
+
+  .tone-warm {
+    color: var(--brand);
+  }
+
+  .tone-neutral {
+    color: var(--muted);
+  }
+
+  @media (max-width: 34rem) {
+    .record-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .record-status {
+      text-align: left;
+    }
+  }
+</style>
