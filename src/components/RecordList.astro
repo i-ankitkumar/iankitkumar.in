@@ -50,10 +50,7 @@ const { rows } = Astro.props;
           <p class="record-tags">
             {row.tags.map((t, i) => (
               <>
-                <span>{t}</span>
-                {i < (row.tags?.length ?? 0) - 1 && (
-                  <span class="record-sep" aria-hidden="true">·</span>
-                )}
+                <span class="record-tag">{t}{i < (row.tags?.length ?? 0) - 1 && <span class="record-sep" aria-hidden="true">&nbsp;·</span>}</span>{' '}
               </>
             ))}
           </p>
@@ -117,9 +114,13 @@ const { rows } = Astro.props;
     margin: 6px 0 0;
   }
 
+  .record-tag {
+    white-space: nowrap;
+  }
+
   .record-sep {
     color: var(--muted);
-    padding: 0 2px;
+    padding: 0 1px;
   }
 
   .record-status {

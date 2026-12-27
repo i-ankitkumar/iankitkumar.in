@@ -6,7 +6,7 @@ This is a **from-scratch rebuild** of the live site at `iankitkumar.in`. The pre
 
 ## Stack
 
-- [Astro 5+](https://astro.build) — static site, content collections, zero JS by default
+- [Astro 7](https://astro.build) — static site, content collections, zero JS by default
 - TypeScript (strict)
 - [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/) — sitemap.xml
 - Plain CSS with CSS variables — design tokens, no framework

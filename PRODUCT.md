@@ -57,7 +57,7 @@ The product ships across three repos. They share the audience, positioning, evid
 ### Surface 2 — Live site at iankitkumar.in
 
 - **Repo**: `github.com/i-ankitkumar/iankitkumar.in`
-- **Stack**: Astro 5 + TypeScript + plain CSS. No framework runtime shipped; content collections drive every fact
+- **Stack**: Astro 7 + TypeScript + plain CSS. No framework runtime shipped; content collections drive every fact
 - **Output**: static HTML/CSS, one bundle of inline theme/IO JS, no analytics
 - **Hosting**: Cloudflare Pages, project name `iankitkumar-in`, branch `main`
 - **Deploy**: `npx wrangler pages deploy dist --project-name=iankitkumar-in --branch=main --commit-dirty=true` (CF Pages Git integration also wired)

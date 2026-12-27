@@ -146,13 +146,21 @@ const stripValues = [
 // had to read all thirty to find the answer.
 // ---------------------------------------------------------------------
 const stackRows: { label: string; items: string[] }[] = [
+  // One tool per item, not a pre-joined string: a joined string is one
+  // long run of text that breaks mid-name ("Azure / Monitor"), and the
+  // separators end up dangling at the start of a wrapped line.
   {
     label: 'AI & tooling',
     items: [
       'Model Context Protocol (MCP)',
       'LLM structured-output pipelines',
-      'Paperclip · Honcho · GitNexus · Hermes',
-      'Pandas · NumPy · scikit-learn',
+      'Paperclip',
+      'Honcho',
+      'GitNexus',
+      'Hermes',
+      'Pandas',
+      'NumPy',
+      'scikit-learn',
     ],
   },
   {
@@ -161,7 +169,9 @@ const stackRows: { label: string; items: string[] }[] = [
       'Azure (VMs, VNets, AKS, Functions, Key Vaults)',
       'AWS (EC2, SSM, S3, IAM, VPC)',
       'Terraform (IaC, HashiCorp Certified)',
-      'Docker · Kubernetes · Helm',
+      'Docker',
+      'Kubernetes',
+      'Helm',
     ],
   },
   {
@@ -169,17 +179,26 @@ const stackRows: { label: string; items: string[] }[] = [
     items: [
       'Splunk Enterprise (multi-site clustering, SOC2)',
       'Microsoft Sentinel',
-      'Azure Monitor · Log Analytics',
-      'Grafana · Prometheus',
+      'Azure Monitor',
+      'Log Analytics',
+      'Grafana',
+      'Prometheus',
     ],
   },
   {
     label: 'CI/CD & OS',
     items: [
-      'Azure DevOps · GitHub Actions · Jenkins',
-      'Ansible · YAML CI/CD · GitOps',
-      'RHEL (RHCSA) · Windows Server',
-      'SCCM/MECM · Workspace One · Tanium',
+      'Azure DevOps',
+      'GitHub Actions',
+      'Jenkins',
+      'Ansible',
+      'YAML CI/CD',
+      'GitOps',
+      'RHEL (RHCSA)',
+      'Windows Server',
+      'SCCM/MECM',
+      'Workspace One',
+      'Tanium',
     ],
   },
 ];
@@ -251,7 +270,12 @@ const railElsewhere = [
         <div class="led-facts">
           <span><b>{SITE.role}</b></span>
           <span class="led-dot" aria-hidden="true">·</span>
-          <span>{SITE.languages}</span>
+          {SITE.languages.split(' · ').map((lang, i, arr) => (
+            <span class="led-fact-lang">
+              {lang}
+              {i < arr.length - 1 && <span class="led-dot" aria-hidden="true"> ·</span>}
+            </span>
+          ))}
         </div>
 
         <!-- The four measured numbers. A strip, not a table. -->
@@ -331,10 +355,7 @@ const railElsewhere = [
               <dd>
                 {row.items.map((item, i) => (
                   <>
-                    <span>{item}</span>
-                    {i < row.items.length - 1 && (
-                      <span class="led-sep" aria-hidden="true">·</span>
-                    )}
+                    <span class:list={['led-item', { 'is-nowrap': item.length <= 30 }]}>{item}{i < row.items.length - 1 && <span class="led-sep" aria-hidden="true">&nbsp;·</span>}</span>{' '}
                   </>
                 ))}
               </dd>
@@ -465,6 +486,18 @@ const railElsewhere = [
     const visible = new Map<string, number>();
 
     const pick = () => {
+      // The bottom of the page belongs to the last section, whatever the
+      // ratios say. Contact is short, so the taller Certifications block
+      // above it can still hold more of the band at max scroll; without
+      // this the rail never reaches its final item.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setCurrent(sections[sections.length - 1]?.id ?? null);
+        return;
+      }
+
       // The most visible section wins. Ties go to the earlier section,
       // so the rail does not flicker between two sections that are both
       // half on screen.
@@ -605,6 +638,14 @@ const railElsewhere = [
   .led-dot {
     color: var(--rule);
     padding: 0 0.4em;
+  }
+
+  /* Each language stays on one line, so "German (A2, basic)" cannot be
+     split from its qualifier when the metadata line wraps. The
+     separator lives inside the preceding span so a line never starts
+     with a hanging dot. */
+  .led-fact-lang {
+    white-space: nowrap;
   }
 
   /* The four measured numbers. A strip, read in one second. */
@@ -788,6 +829,12 @@ const railElsewhere = [
     border-bottom: 1px solid var(--rule-soft);
   }
 
+  /* The section's own bottom rule closes this list. A last-row border
+     would put two rules a section-padding apart. */
+  .led-stack-row:last-child {
+    border-bottom: 0;
+  }
+
   .led-stack-row dt {
     font: 500 var(--t-xs) / 1.5 var(--font-mono);
     letter-spacing: 0.1em;
@@ -804,7 +851,13 @@ const railElsewhere = [
 
   .led-sep {
     color: var(--muted);
-    padding: 0 3px;
+    padding: 0 1px;
+  }
+
+  /* Short tool names are kept whole; the long ones with parentheses are
+     left breakable so they cannot overflow a narrow column. */
+  .led-item.is-nowrap {
+    white-space: nowrap;
   }
 
   /* ---------- about ---------- */

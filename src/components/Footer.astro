@@ -13,7 +13,7 @@ export interface Props {
 const { variant = 'register' } = Astro.props;
 
 const year = new Date().getFullYear();
-const builtWith = ['Astro 5', 'TypeScript', 'Cloudflare Pages'];
+const builtWith = ['Astro', 'TypeScript', 'Cloudflare Pages'];
 ---
 
 <footer class:list={['site-footer', variant === 'ledger' && 'is-ledger']}>
