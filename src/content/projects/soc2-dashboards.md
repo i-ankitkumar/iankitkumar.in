@@ -24,6 +24,6 @@ links:
     href: "/experience/#wolters-kluwer-associate"
     external: false
 featured: false
-order: 35
+order: 12
 confirm: false
 ---

@@ -1,6 +1,6 @@
 # iankitkumar.in — v2
 
-Premium typographic personal portfolio for **[iankitkumar.in](https://iankitkumar.in)**. Infrastructure engineer transitioning into software engineering and AI engineering. Based in Pune, India; relocating to Heidelberg, Germany.
+Premium typographic personal portfolio for **[iankitkumar.in](https://iankitkumar.in)**. Cloud and security engineer in Pune, India; relocating to Germany.
 
 This is a **from-scratch rebuild** of the live site at `iankitkumar.in`. The previous version (terminal/gamified, plain HTML/CSS/JS, forked from [`LucidAkshay/operator-portfolio`](https://github.com/LucidAkshay/operator-portfolio) MIT) lives at [`github.com/i-ankitkumar/iankitkumar.in`](https://github.com/i-ankitkumar/iankitkumar.in) and continues to serve the live domain until this build is approved and promoted.
 

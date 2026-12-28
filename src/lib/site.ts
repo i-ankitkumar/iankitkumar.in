@@ -47,10 +47,10 @@ function resumeUrl(): string {
 export const SITE = {
   name: 'Ankit Kumar',
   // Lead headline on the hero — matches the user's new brief
-  role: 'Infrastructure Engineer · Deterministic tools for infrastructure',
+  role: 'Cloud & Security Engineer · DevOps, CloudOps & AI',
   tagline: 'Splunk · Azure · AWS · Terraform · MCP',
   description:
-    'Infrastructure engineer in Pune, relocating to Germany. Builds small deterministic tools for Terraform, Azure, Splunk and AI. Open to DevOps, Cloud and SRE roles in Germany.',
+    'Cloud and security engineer in Pune, relocating to Germany. Splunk, Azure, AWS, Terraform, SOC2 and tenant governance; builds small deterministic security and AI tools. Open to IT Security, DevOps, CloudOps and AI roles in Germany.',
 
   // Public contact (routed via Cloudflare Email Routing → real inbox)
   email: 'mail@iankitkumar.in',
@@ -83,7 +83,7 @@ export const SITE = {
   // Public positioning strings — verified against CV
   location: 'Pune, India — relocating to Germany',
   locationShort: 'Pune to Germany',
-  status: 'Open to DevOps, Cloud & SRE roles in Germany',
+  status: 'Open to IT Security, DevOps, CloudOps & AI roles in Germany',
   languages: 'English (C1, fluent) · Hindi (native) · Marathi (professional) · German (A1, A2 in progress)',
 
   // Primary social handles (used in JSON-LD sameAs)

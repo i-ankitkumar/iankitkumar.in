@@ -11,13 +11,13 @@ const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.dat
 
 ---
 
-<Base title="Tools" description={`Open-source tools by ${SITE.name}: small deterministic tools for Terraform, incidents, policy Q&A, Azure pipelines and automation.`}>
+<Base title="Tools" description={`Open-source tools by ${SITE.name}: security and reliability tools for Terraform, incidents, policy Q&A, Azure pipelines and DevOps automation.`}>
   <Nav slot="header" />
 
   <ReportHead
     reportType={`Prüfprotokoll · Tools · ${tools.length} entries`}
     title="Things I built to stop doing them by hand."
-    lead="Each one is open source, installable in a couple of commands, and solves a specific piece of daily friction rather than a general problem. If it is listed here, it runs on my own machine first."
+    lead="Each one is open source, installable in a couple of commands, and solves a specific piece of daily friction. Security and reliability first: tfscan, policyrag and incidentlens lead the set."
   />
 
   <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">

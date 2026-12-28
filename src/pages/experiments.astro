@@ -11,13 +11,13 @@ const experiments = (await getCollection('experiments')).sort((a, b) => a.data.o
 
 ---
 
-<Base title="Experiments" description={`Software and AI engineering experiments by ${SITE.name}: MCP servers, AI-assisted Splunk tooling, and security automation.`}>
+<Base title="Experiments" description={`Security and AI engineering experiments by ${SITE.name}: MCP servers, AI-assisted Splunk tooling, and security automation.`}>
   <Nav slot="header" />
 
   <ReportHead
     reportType={`Prüfprotokoll · Experiments · ${experiments.length} entries`}
-    title="Software & AI engineering, outside the day job."
-    lead="The work that takes me from infrastructure engineering toward software and AI engineering. Both entries are experimental — the direction is tested, the production claims are not, and neither is presented as shipped."
+    title="Security and AI engineering, outside the day job."
+    lead="The work that takes me from infrastructure engineering toward security tooling and AI engineering. Both entries are experimental — the direction is tested, the production claims are not, and neither is presented as shipped."
   />
 
   <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">

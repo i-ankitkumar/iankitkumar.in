@@ -1,6 +1,6 @@
 # Ankit Kumar
 
-> Infrastructure engineer at Wolters Kluwer building small deterministic tools for infrastructure: Terraform security scanning, incident reconstruction, policy Q&A, Azure pipeline generation and DevOps automation. Splunk multi-site clusters, Azure, AWS and Terraform at work. Based in Pune, India, relocating to Germany. Open to DevOps, Cloud and SRE roles in Germany.
+> Cloud and security engineer at Wolters Kluwer: Splunk multi-site clusters, Azure, AWS, Terraform across 2,500+ subscriptions, SOC2 controls and Azure tenant governance. Builds small deterministic security and AI tools: Terraform security scanner, incident reconstruction, policy Q&A, Azure pipeline generation, DevOps automation. Based in Pune, India, relocating to Germany. Open to IT Security, DevOps, CloudOps and AI roles in Germany.
 
 ## About
 
@@ -9,6 +9,7 @@
 - [About + career direction](https://iankitkumar.in/#about)
 - [Experience (3 roles)](https://iankitkumar.in/experience/)
 - [Stack and tools](https://iankitkumar.in/#stack)
+- [Practices: security, CloudOps & hosting, AI](https://iankitkumar.in/#practices)
 - [Certifications](https://iankitkumar.in/certs/)
 
 ## Selected Projects (production)
@@ -54,6 +55,7 @@
 ## Certifications
 
 - Microsoft AI-200 — Azure AI Cloud Developer Associate — Active (issued Nov 2026). Program: [learn.microsoft.com](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/)
+- Splunk Cybersecurity Labs — Understanding Log Sources and Investigating with Splunk: Cybersecurity Labs Powered by Hack The Box — LinkedIn — Active.
 - HashiCorp Certified — Terraform Associate (003) — Active. Program: [hashicorp.com](https://www.hashicorp.com/en/products/terraform/terraform-certified-associate)
 - Microsoft AZ-104 — Azure Administrator Associate — Active. Program: [learn.microsoft.com](https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator)
 - Red Hat Certified System Administrator (RHCSA) — Active. Program: [redhat.com](https://www.redhat.com/en/services/certifications/red-hat-certified-system-administrator-rhcsa)
@@ -84,7 +86,7 @@
 - GitHub: [github.com/i-ankitkumar](https://github.com/i-ankitkumar)
 - Resume: [resume.pdf](https://iankitkumar.in/resume.pdf?v=__RESUME_HASH__)
 - Languages: English (C1, fluent), Hindi (native), Marathi (professional), German (A1, A2 in progress)
-- Status: Open to DevOps, Cloud & SRE roles in Germany. Relocating from India.
+- Status: Open to IT Security, DevOps, CloudOps and AI roles in Germany. Relocating from India.
 
 ## Optional
 

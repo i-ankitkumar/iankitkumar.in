@@ -71,9 +71,9 @@ const verdictLabel = (status: string): { label: string; tone: 'done' | 'warm' | 
 
 // The record that carries a given headline figure.
 const EVIDENCE_RECORDS = [
+  'soc2-dashboards', // SOC2 security controls
   'splunk-upgrade-automation', // 20,000+ endpoints, 99.9% upgrade success
-  'tech-debt-scanning', // 2,500+ subscriptions
-  'global-endpoints', // 20,000+ endpoints, 79 factories, 70 countries
+  'subscription-migration', // 200–300 subscriptions into the security tenant structure
 ];
 
 const workRows: RecordRow[] = [];
@@ -122,6 +122,32 @@ const recordsInReview = [...workRows, ...experimentRows].filter(
 ).length;
 
 // ---------------------------------------------------------------------
+// The three lanes. What an HR screen should be able to repeat back:
+// security, cloud operations and hosting, and AI, each with the record
+// that proves it.
+// ---------------------------------------------------------------------
+const lanes = [
+  {
+    title: 'Security',
+    text: 'Splunk security monitoring and SOC2 controls, Azure tenant governance across 25 tenants, zero-day patch response, and open-source tools for Terraform security review and policy Q&A.',
+    href: '/work/soc2-dashboards/',
+    linkLabel: 'SOC2 dashboards →',
+  },
+  {
+    title: 'CloudOps & hosting',
+    text: 'Splunk multi-site clusters, Azure and AWS, Terraform across 2,500+ subscriptions, CI/CD pipelines, and the self-hosted stack this site and its tools run on.',
+    href: '/work/splunk-multisite-migration/',
+    linkLabel: 'Splunk multi-site migration →',
+  },
+  {
+    title: 'AI tooling',
+    text: 'AI-200 certified. MCP servers, LLM triage for Splunk alerts, and six MIT-licensed tools where rules decide and the model only explains.',
+    href: '/tools/',
+    linkLabel: 'Open-source tools →',
+  },
+];
+
+// ---------------------------------------------------------------------
 // The four measured numbers.
 //
 // These are the record's own figures, each linking to the page that
@@ -141,7 +167,7 @@ const stripValues = [
 // ---------------------------------------------------------------------
 // The stack, grouped by what it is for.
 //
-// Four groups, not seven. The old page listed thirty line items across
+// Five groups, not seven. The old page listed thirty line items across
 // seven groups, and a reader looking for "what does he actually use"
 // had to read all thirty to find the answer.
 // ---------------------------------------------------------------------
@@ -150,17 +176,16 @@ const stackRows: { label: string; items: string[] }[] = [
   // long run of text that breaks mid-name ("Azure / Monitor"), and the
   // separators end up dangling at the start of a wrapped line.
   {
-    label: 'AI & tooling',
+    label: 'Security',
     items: [
-      'Model Context Protocol (MCP)',
-      'LLM structured-output pipelines',
-      'Paperclip',
-      'Honcho',
-      'GitNexus',
-      'Hermes',
-      'Pandas',
-      'NumPy',
-      'scikit-learn',
+      'SOC2 controls',
+      'Azure tenant governance',
+      'Azure Entra ID',
+      'Key Vaults',
+      'CyberArk',
+      'Microsoft Sentinel',
+      'Splunk security monitoring',
+      'Zero-day patch response',
     ],
   },
   {
@@ -201,6 +226,20 @@ const stackRows: { label: string; items: string[] }[] = [
       'Tanium',
     ],
   },
+  {
+    label: 'AI & tooling',
+    items: [
+      'Model Context Protocol (MCP)',
+      'LLM structured-output pipelines',
+      'Paperclip',
+      'Honcho',
+      'GitNexus',
+      'Hermes',
+      'Pandas',
+      'NumPy',
+      'scikit-learn',
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------
@@ -226,6 +265,7 @@ const certRows = certs.map((c) => ({
 // ---------------------------------------------------------------------
 const railSections = [
   { id: 'overview', label: 'Overview' },
+  { id: 'practices', label: 'Practices' },
   { id: 'work', label: 'Work', note: `${projects.length} records` },
   { id: 'experiments', label: 'Experiments', note: `${experiments.length} in review` },
   { id: 'stack', label: 'Stack' },
@@ -255,16 +295,17 @@ const railElsewhere = [
            OVERVIEW — the five answers, in order, above the fold.
            ================================================================ -->
       <section class="led-section led-overview" id="overview" aria-labelledby="overview-heading">
-        <p class="led-eyebrow">Infrastructure engineer · {SITE.locationShort}</p>
+        <p class="led-eyebrow">IT security · CloudOps &amp; hosting · AI · {SITE.locationShort}</p>
 
         <h1 class="led-display" id="overview-heading">
-          I build small deterministic tools for infrastructure
+          I secure and automate cloud infrastructure.
         </h1>
 
         <p class="led-lede">
           Five years in enterprise infrastructure, four of them at Wolters Kluwer:
-          Splunk, Azure, AWS and Terraform. Now I build small deterministic tools for
-          it, and write about what they teach me about AI.
+          Splunk multi-site clusters, Terraform across 2,500+ subscriptions, SOC2
+          evidence and tenant governance. Now I build small deterministic security and
+          AI tools, and write about what they teach me.
         </p>
 
         <div class="led-facts">
@@ -281,7 +322,7 @@ const railElsewhere = [
         </div>
 
         <!-- The four measured numbers. A strip, not a table. -->
-        <div class="led-strip">
+        <div class="led-strip" id="numbers">
           {stripValues.map((v) => (
             <a href={v.href}>
               <span class="led-strip-n">{v.n}</span>
@@ -306,6 +347,25 @@ const railElsewhere = [
           <span class="led-pip" aria-hidden="true"></span>
           <span><b>{SITE.status}.</b> Relocating from India.</span>
         </p>
+      </section>
+
+      <!-- ================================================================
+           PRACTICES
+           ================================================================ -->
+      <section class="led-section" id="practices" aria-labelledby="practices-heading">
+        <header class="led-sec-head">
+          <h2 class="led-sec-title" id="practices-heading">Practices</h2>
+        </header>
+        <p class="led-sec-sub">Three lanes, one thread: infrastructure that is secure, automated, and audited.</p>
+        <div class="led-lanes">
+          {lanes.map((lane) => (
+            <div class="led-lane">
+              <h3 class="led-lane-title">{lane.title}</h3>
+              <p>{lane.text}</p>
+              <a class="led-plain" href={lane.href}>{lane.linkLabel}</a>
+            </div>
+          ))}
+        </div>
       </section>
 
       <!-- ================================================================
@@ -375,18 +435,22 @@ const railElsewhere = [
         </header>
         <div class="led-prose">
           <p>
-            Five years on platforms that have to stay up, mostly at Wolters Kluwer in Pune:
-            Splunk multi-site clusters, Azure landing zones, Terraform at scale, and the
-            runbooks that stop surprise incidents. Before that, Colgate-Palmolive — a global
-            Windows estate across every timezone I could work in, and a lot of zero-day
-            patch cycles.
+            Five years on platforms that have to stay up and stay audited, mostly at
+            Wolters Kluwer in Pune: Splunk multi-site clusters, Azure landing zones,
+            Terraform across 2,500+ subscriptions, security tenant governance, and SOC2
+            evidence. Before that, Colgate-Palmolive: a global Windows estate across every
+            timezone I could work in, and a lot of zero-day patch cycles.
           </p>
           <p>
-            At WK I drove an <strong>AI-assisted automation initiative</strong> for
-            pipeline-failure detection, log analysis and release tagging, and I'm building on
-            top of that with software-engineering work: an MCP server that lets language
-            models query Splunk the way an SRE would, and a small Python pipeline that turns
-            LLM structured output into enriched security alerts.
+            At WK I moved 200–300 subscriptions across 25 Azure tenants into the security
+            team's structure with Terraform governance, and drove an
+            <strong>AI-assisted automation initiative</strong> for pipeline-failure
+            detection, log analysis and release tagging. My open-source tools come from
+            that work: a Terraform security scanner, a policy Q&A bot, an incident
+            reconstructor, and a Splunk alert-triage experiment. The software work
+            continues: an MCP server that lets language models query Splunk the way an SRE
+            would, and a small Python pipeline that turns LLM structured output into
+            enriched security alerts.
           </p>
           <p>
             My own stack is multi-agent too: <strong>Paperclip</strong> for orchestration,
@@ -620,6 +684,13 @@ const railElsewhere = [
     margin: 0 0 var(--s-5);
     max-width: 40ch;
   }
+
+  .led-lanes { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+  @media (min-width: 60rem) { .led-lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .led-lane { border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+  .led-lane-title { font-size: var(--t-base); font-weight: 600; margin: 0 0 var(--s-2); }
+  .led-lane p { margin: 0 0 var(--s-2); color: var(--fg-soft); font-size: var(--t-base); }
+  .led-lane .led-plain { font-size: var(--t-sm); }
 
   .led-facts {
     font-size: var(--t-base);
