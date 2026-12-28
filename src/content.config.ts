@@ -93,6 +93,32 @@ const certs = defineCollection({
   }),
 });
 
+const education = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/education' }),
+  schema: z.object({
+    institution: z.string(),
+    credential: z.string(),
+    field: z.string(),
+    period: z.string(),
+    location: z.string().optional(),
+    result: z.string().optional(),
+    order: z.number().default(100),
+  }),
+});
+
+const publications = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/publications' }),
+  schema: z.object({
+    title: z.string(),
+    venue: z.string(),
+    detail: z.string().optional(),
+    date: z.string(),
+    url: z.string().url().optional(),
+    authors: z.string().optional(),
+    order: z.number().default(100),
+  }),
+});
+
 const experiments = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/experiments' }),
   schema: z.object({
@@ -144,6 +170,8 @@ export const collections = {
   experience,
   projects,
   certs,
+  education,
+  publications,
   experiments,
   tools,
 };

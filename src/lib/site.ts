@@ -84,7 +84,7 @@ export const SITE = {
   location: 'Pune, India — relocating to Germany',
   locationShort: 'Pune to Germany',
   status: 'Open to software & AI engineering roles in Germany',
-  languages: 'English (C1, fluent) · Hindi (native) · German (A2, basic)',
+  languages: 'English (C1, fluent) · Hindi (native) · Marathi (professional) · German (A2, basic)',
 
   // Primary social handles (used in JSON-LD sameAs)
   sameAs: [

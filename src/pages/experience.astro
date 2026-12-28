@@ -5,9 +5,12 @@ import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import ExperienceCard from '~/components/ExperienceCard.astro';
 import ReportHead from '~/components/ReportHead.astro';
+import Section from '~/components/Section.astro';
 import { SITE } from '~/lib/site';
 
 const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const education = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
+const publications = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
 
 ---
 
@@ -31,6 +34,54 @@ const roles = (await getCollection('experience')).sort((a, b) => a.data.order - 
       </div>
     </div>
   </section>
+
+  {education.length > 0 && (
+    <Section
+      id="education"
+      title="Education"
+      intro="Both degrees are in computer engineering, from Mumbai."
+    >
+      <ul class="record-list">
+        {education.map((e) => (
+          <li>
+            <span>
+              <span class="record-list-name">{e.data.credential}, {e.data.field}</span>
+              <span class="record-list-tag">{e.data.institution}{e.data.result ? ` · ${e.data.result}` : ''}</span>
+              <span class="status">{e.data.period}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  {publications.length > 0 && (
+    <Section
+      id="publications"
+      title="Publications"
+      intro="Peer-reviewed work from the ML years, with links to the papers."
+    >
+      <ul class="record-list">
+        {publications.map((pub) => (
+          <li>
+            {pub.data.url ? (
+              <a href={pub.data.url} target="_blank" rel="noopener">
+                <span class="record-list-name">{pub.data.title}</span>
+                <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
+                <span class="status">{pub.data.date}</span>
+              </a>
+            ) : (
+              <span>
+                <span class="record-list-name">{pub.data.title}</span>
+                <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
+                <span class="status">{pub.data.date}</span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
 
   <Footer slot="footer" />
 </Base>

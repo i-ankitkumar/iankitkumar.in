@@ -11,6 +11,7 @@ bullets:
   - "Architected and led the migration of Splunk to a <strong>multi-site clustered deployment</strong>; WK ARC certification — search performance, RTO/RPO, and DR readiness improved."
   - "Designed DR plans with defined <strong>RPO/RTO targets</strong> for mission-critical Splunk across data centres."
   - "Built multi-cloud automation (AWS SSM/EC2 + Azure Run Command) for Splunk Enterprise upgrades with <strong>automatic rollback</strong>; <strong>20,000+ endpoints at 99.9% success rate</strong>."
+  - "Built end-to-end monitoring and alerting for infrastructure patching cycles — pre-patch health checks, deployment tracking, post-patch validation — cutting patch-related incidents."
   - "Led a <strong>2.5–3 month migration of 200–300 subscriptions across 25 non-primary Azure tenants</strong> into the WK CTC (Security) Team structure, deploying standard governance policies at management-group level via Terraform; ServiceNow CAM records kept in sync throughout."
   - "Built Python/PowerShell tech-debt scanning across <strong>2,500+ Azure + AWS subscriptions</strong>, with Azure DevOps remediation pipelines resolving <strong>2,000+ flagged resources</strong> on demand; <strong>400+ P1/P2 incidents</strong> resolved with root-cause analysis and SLA adherence."
   - "Achieved <strong>35% Azure cost reduction</strong> via right-sizing and cleanup automation; cut BAU operational workload by ~35% via automation overall."

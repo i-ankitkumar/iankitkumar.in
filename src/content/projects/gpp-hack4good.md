@@ -9,7 +9,7 @@ summaryShort: "Hackathon team lead: a garbage-segregation image classifier on Te
 problem: "The hackathon brief was the Garbage Profiling Problem: capture images at local garbage collection points and analyse them to rate a community on waste segregation, so civic bodies can see exactly where enforcement is needed."
 architecture: "TensorFlow Object Detection API (1.15) for the classifier, Flask for the web service, with a live_inference.py path that takes a video stream rather than single uploads. Models, static assets, and templates were kept in the standard TensorFlow research layout."
 implementation: "Team lead for a three-person team. Set up the Object Detection API and its dependencies, wired the model into the Flask app, and shipped a working prototype at the end of the event with a demo video."
-results: "Working prototype delivered on the day, with a recorded demo video and a public repository. The login was left open for the hackathon build: any id and password would work."
+results: "Winning entry at Hack4Good (KC College of Engineering, Thane, April 2020): a working prototype delivered on the day, with a recorded demo video and a public repository. The login was left open for the hackathon build: any id and password would work."
 stack:
   - "Python 3.7"
   - "TensorFlow 1.15"
