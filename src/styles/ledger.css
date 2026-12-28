@@ -1,0 +1,740 @@
+/* Ledger theme (extracted from the homepage so every page can share it) */
+  /* ------------------------------------------------------------------
+   * The ledger.
+   *
+   * The homepage uses a two-column split: a narrow index rail on the
+   * left, the content on the right, with the rail sticky so the index
+   * stays in view. Inner pages reuse the same content column and rows
+   * in a single column (.ledger-single) so every page reads as one site.
+   * ------------------------------------------------------------------ */
+  .ledger {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: var(--s-8);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--s-8) var(--gutter) 0;
+  }
+
+  .ledger-main {
+    min-width: 0;
+    padding-bottom: var(--s-9);
+  }
+
+  /* ---------- the overview ---------- */
+  .led-overview {
+    padding-bottom: var(--s-8);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .led-eyebrow {
+    font: 500 var(--t-sm) / 1.4 var(--font-mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--s-5);
+  }
+
+  .led-display {
+    /* The headline is a full sentence, so it is set a step below the
+       site's biggest display size. At the display size a 68-character
+       sentence dominates the viewport and the reader has to read it
+       twice to find the claim; at this size it states the claim and
+       leaves room for the proof beneath it. */
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    font-weight: 600;
+    /* -0.03em, not tighter. A sentence at display size loses its letter
+       shapes well before the tracking looks "designed". Written in px
+       because the headline size is fluid and a px value stays exactly
+       one pixel tighter per glyph at every viewport width. */
+    letter-spacing: -1.25px;
+    line-height: 1.18;
+    margin: 0 0 var(--s-4);
+    max-width: 22ch;
+  }
+
+  .led-lede {
+    font-size: var(--t-lg);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin: 0 0 var(--s-5);
+    max-width: 40ch;
+  }
+
+  .led-lanes { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+  @media (min-width: 60rem) { .led-lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .led-lane { border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+  .led-lane-title { font-size: var(--t-base); font-weight: 600; margin: 0 0 var(--s-2); }
+  .led-lane p { margin: 0 0 var(--s-2); color: var(--fg-soft); font-size: var(--t-base); }
+  .led-lane .led-plain { font-size: var(--t-sm); }
+
+  .led-facts {
+    font-size: var(--t-base);
+    color: var(--muted);
+    padding-bottom: var(--s-5);
+  }
+
+  .led-facts b {
+    color: var(--fg-soft);
+    font-weight: 500;
+  }
+
+  /* The separator is real inline text inside the paragraph, not a flex
+     item. A flex item is a box, and a box wraps to its own line when it
+     does not fit, which strands the separator on a line by itself. As
+     inline text it flows with the words around it, so a line break
+     always falls before it and never after it. */
+  .led-dot {
+    color: var(--rule);
+    padding: 0 0.4em;
+  }
+
+  /* Each language stays on one line, so "German (A2, basic)" cannot be
+     split from its qualifier when the metadata line wraps. The
+     separator lives inside the preceding span so a line never starts
+     with a hanging dot. */
+  .led-fact-lang {
+    white-space: nowrap;
+  }
+
+  /* The four measured numbers. A strip, read in one second. */
+  .led-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 var(--s-5);
+  }
+
+  .led-strip a {
+    display: block;
+    padding: var(--s-4) var(--s-4) var(--s-4) 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .led-strip > a + a {
+    border-left: 1px solid var(--rule-soft);
+    padding-left: var(--s-4);
+  }
+
+  .led-strip-n {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--dur-1) var(--ease-out);
+  }
+
+  .led-strip-l {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--t-sm);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .led-strip a:hover .led-strip-n,
+  .led-strip a:focus-visible .led-strip-n {
+    color: var(--accent);
+  }
+
+  .led-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+    margin: 0 0 var(--s-5);
+  }
+
+  .led-plain {
+    font-size: var(--t-base);
+    color: var(--fg-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out);
+  }
+
+  /* The secondary links travel together. As loose flex items one of
+     them can be pushed onto a line of its own when the row runs out of
+     room, which reads as a mistake rather than as a link. */
+  .led-links {
+    display: inline-flex;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+  }
+
+  .led-plain:hover,
+  .led-plain:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .led-avail {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: 0;
+    font-size: var(--t-base);
+    color: var(--fg-soft);
+  }
+
+  /* The dot sits on the first line's baseline rather than being centred
+     against the whole block, so it stays beside the first word when the
+     line wraps on a narrow screen. */
+  .led-pip {
+    transform: translateY(-0.1em);
+  }
+
+  .led-avail b {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .led-pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  /* ---------- sections ---------- */
+  .led-section {
+    padding: var(--s-8) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .led-section:last-child {
+    border-bottom: 0;
+  }
+
+  .led-sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: 0 0 6px;
+  }
+
+  .led-sec-title {
+    font-size: var(--t-xl);
+    font-weight: 600;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .led-sec-count {
+    font: 500 var(--t-xs) / 1 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .led-sec-sub {
+    font-size: var(--t-base);
+    color: var(--muted);
+    margin: 0 0 var(--s-5);
+    max-width: 46ch;
+  }
+
+  .led-more {
+    margin: var(--s-5) 0 0;
+    font-size: var(--t-base);
+  }
+
+  .led-more a {
+    color: var(--fg-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out);
+  }
+
+  .led-more a:hover,
+  .led-more a:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ---------- the stack ---------- */
+  .led-stack {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .led-stack-row {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  /* The section's own bottom rule closes this list. A last-row border
+     would put two rules a section-padding apart. */
+  .led-stack-row:last-child {
+    border-bottom: 0;
+  }
+
+  .led-stack-row dt {
+    font: 500 var(--t-xs) / 1.5 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .led-stack-row dd {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.6;
+    color: var(--fg-soft);
+  }
+
+  .led-sep {
+    color: var(--muted);
+    padding: 0 1px;
+  }
+
+  /* Short tool names are kept whole; the long ones with parentheses are
+     left breakable so they cannot overflow a narrow column. */
+  .led-item.is-nowrap {
+    white-space: nowrap;
+  }
+
+  /* ---------- about ---------- */
+  .led-prose p {
+    font-size: var(--t-md);
+    line-height: 1.65;
+    color: var(--fg-soft);
+    margin: 0 0 var(--s-4);
+    max-width: 54ch;
+  }
+
+  .led-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .led-prose strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  /* ---------- certifications ---------- */
+  .led-certs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .led-cert {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: var(--s-4);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: var(--t-base);
+    align-items: baseline;
+  }
+
+  .led-cert.is-expired {
+    color: var(--muted);
+  }
+
+  .led-cert-state {
+    font: 500 var(--t-xs) / 1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 60rem) {
+    .ledger {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-top: var(--s-6);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .led-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .led-strip > a:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .led-strip > a:nth-child(n + 3) {
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .led-stack-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+
+    .led-cert {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
+    .led-cert-state {
+      text-align: left;
+    }
+
+    .led-display {
+      font-size: clamp(1.75rem, 8vw, 2.35rem);
+    }
+  }
+
+
+/* ------------------------------------------------------------------
+ * Inner pages on the ledger theme
+ * ------------------------------------------------------------------ */
+.ledger.ledger-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.led-page-hero .led-display {
+  max-width: 28ch;
+}
+
+.led-page-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-5);
+  margin-bottom: var(--s-5);
+}
+
+.led-page-top .led-eyebrow {
+  margin: 0;
+}
+
+.led-back {
+  font: 500 var(--t-sm) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.led-back:hover,
+.led-back:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.led-page-sub {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--muted);
+  margin: calc(-1 * var(--s-2)) 0 var(--s-4);
+}
+
+.led-anchor-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.led-anchor-nav a {
+  font-size: var(--t-sm);
+  color: var(--fg-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+}
+.led-anchor-nav a:hover,
+.led-anchor-nav a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Ledger-style lists on inner pages */
+.ledger .record-list > li > a,
+.ledger .record-list > li > span {
+  padding: var(--s-4) 0;
+}
+.ledger .record-list {
+  border-top: 1px solid var(--rule);
+}
+.ledger .record-list > li {
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ledger .record-list > li:last-child {
+  border-bottom: 0;
+}
+
+/* Facts grid used on the CV */
+.ledger .fact-grid {
+  border-top: 1px solid var(--rule);
+}
+.ledger .fact-grid > div {
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ledger .fact-grid > div:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 60rem) {
+  .ledger.ledger-single {
+    padding-top: var(--s-6);
+  }
+}
+
+
+/* Page hero: the homepage overview line, reused on inner pages. */
+.led-page-hero {
+  padding-bottom: var(--s-7);
+}
+.led-page-hero .led-lede {
+  max-width: 36ch;
+}
+.led-page-hero + .led-section {
+  padding-top: var(--s-7);
+  border-top: 0;
+}
+.led-page-hero + .led-section .timeline,
+.led-page-hero + .led-section .project-grid,
+.led-page-hero + .led-section .cert-list {
+  border-top: 0;
+}
+.led-page-hero + .led-anchor-nav {
+  border-top: 0;
+}
+.led-page-hero + .led-anchor-nav + .led-section {
+  padding-top: var(--s-7);
+}
+
+/* Cards on the ledger are rows, not tiles. */
+.ledger .project-grid {
+  display: block;
+  border-top: 1px solid var(--rule);
+}
+.ledger .project-grid .project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--rule);
+  border-left: 0;
+  background: transparent;
+}
+.ledger .project-grid .project-card:not(:nth-child(-n + 2)),
+.ledger .project-grid .project-card.is-current {
+  padding-left: 0;
+  background: transparent;
+  border-left: 0;
+}
+.ledger .project-card::before {
+  display: none;
+}
+.ledger .project-card .card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem var(--s-3);
+}
+.ledger .project-card .card-top .status {
+  margin-left: auto;
+}
+.ledger .project-card h2,
+.ledger .project-card h3 {
+  font-size: var(--t-lg);
+}
+.ledger .project-card p {
+  font-size: var(--t-base);
+  max-width: 48ch;
+}
+.ledger .project-card.sm {
+  padding: var(--s-4) 0;
+}
+.ledger .project-card.sm h2,
+.ledger .project-card.sm h3 {
+  font-size: var(--t-md);
+}
+
+/* Tags are plain inline labels on the ledger, like the homepage records. */
+.ledger .tags {
+  gap: 0.15rem 0.65rem;
+  padding-top: var(--s-1);
+}
+.ledger .tag {
+  border: 0;
+  padding: 0;
+  font-size: var(--t-xs);
+  letter-spacing: 0.04em;
+}
+.ledger .tag + .tag::before {
+  content: '·';
+  margin-right: 0.4rem;
+  color: var(--muted);
+}
+
+/* Detail records: meta on the left like the homepage rail, prose right. */
+.ledger .proj-detail {
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: var(--s-8);
+}
+.ledger .proj-detail .meta {
+  border-top: 0;
+  padding-top: 0;
+  font-size: var(--t-xs);
+}
+.ledger .proj-detail .prose {
+  max-width: 68ch;
+}
+.ledger .proj-detail .prose h2 {
+  font-family: var(--font-sans);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg);
+  margin: var(--s-7) 0 var(--s-3);
+  padding-bottom: 0;
+  border: 0;
+}
+.ledger .proj-detail .prose h2:first-child {
+  margin-top: 0;
+}
+
+/* Certifications as rows. */
+.ledger .cert-list {
+  border-top: 1px solid var(--rule);
+}
+.ledger .cert-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: var(--s-5);
+  align-items: baseline;
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ledger .cert-item .name {
+  font-size: var(--t-base);
+  font-weight: 500;
+}
+.ledger .cert-item .issuer {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--muted);
+  margin-top: 0.35rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.ledger .cert-item .status {
+  justify-self: end;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Contact labels follow the ledger stack labels. */
+.ledger .contact-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Sub-heads used inside a Section (CV education, experiments). */
+.ledger .sub-head {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin: var(--s-7) 0 var(--s-3);
+}
+.ledger .sub-head .muted {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+@media (max-width: 60rem) {
+  .ledger .proj-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+  .ledger .project-card .card-top .status {
+    margin-left: 0;
+  }
+}
+
+
+/* Plain links inside ledger pages use ink, not the verdict blue. */
+.ledger-single .contact-method a,
+.ledger-single .fact-grid a,
+.ledger-single .proj-detail .prose a,
+.ledger-single .record-list a,
+.ledger-single .project-card a {
+  color: var(--fg);
+  text-decoration-color: var(--rule);
+}
+.ledger-single .contact-method a:hover,
+.ledger-single .fact-grid a:hover,
+.ledger-single .proj-detail .prose a:hover,
+.ledger-single .record-list a:hover,
+.ledger-single .project-card a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.ledger-single .project-card a {
+  text-decoration: none;
+}
+
+/* Contact methods read as ledger rows, two across on desktop. */
+.ledger .contact-method {
+  display: grid;
+  gap: var(--s-6) var(--s-7);
+  max-width: none;
+}
+.ledger .contact-method > * + * {
+  margin-top: 0;
+}
+.ledger .contact-method > div {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s-3);
+}
+.ledger .contact-method .lead {
+  font-family: var(--font-mono);
+  font-size: var(--t-base);
+  line-height: 1.5;
+}
+.ledger .contact-method .lead a {
+  font-weight: 500;
+}
+@media (min-width: 54rem) {
+  .ledger .contact-method {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* Deep links into ledger sections clear the sticky header. */
+.led-section[id],
+.ledger [id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--s-4));
+}

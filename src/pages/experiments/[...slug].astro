@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
-import ReportHead from '~/components/ReportHead.astro';
+import PageHead from '~/components/PageHead.astro';
 
 export async function getStaticPaths() {
   const experiments = await getCollection('experiments');
@@ -33,11 +33,12 @@ const categoryLabel: Record<string, string> = {
   other: 'Other',
 };
 
-// The category rides in the report furniture line. When the title already
-// leads with it ("MCP server: Splunk query planner" under "MCP")
-// repeating it is a stutter, so it is dropped in that case.
+// The category sits in the eyebrow. When the title already leads with it
+// ("MCP server: Splunk query planner" under "MCP") repeating it is a
+// stutter, so it is dropped in that case.
 const category = data.type ?? categoryLabel[data.category] ?? data.category;
 const showCategory = !data.name.toLowerCase().startsWith(category.toLowerCase());
+const eyebrow = showCategory ? `Experiment · ${category}` : 'Experiment';
 
 const blocks: { title: string; body?: string }[] = [
   { title: 'Problem', body: data.problem },
@@ -50,54 +51,55 @@ const blocks: { title: string; body?: string }[] = [
 <Base title={data.name} description={data.summary}>
   <Nav slot="header" />
 
-  <ReportHead
-    reportType="Prüfprotokoll · Experiment Record"
-    backHref="/experiments/"
-    backLabel="All experiments"
-    category={showCategory ? category : undefined}
-    title={data.name}
-    subtitle={data.verb}
-    lead={data.summary}
-  >
-    <div slot="actions" class="actions" style="margin-top: var(--s-5);">
-      {data.links.map((l) => (
-        <a class="btn" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
-          {l.label}{l.external && <span class="arr"> ↗</span>}
-        </a>
-      ))}
-    </div>
-  </ReportHead>
-
-  <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">
-    <div class="container">
-      <div class="proj-detail">
-        <aside class="meta">
-          <dl style="margin:0;">
-            <dt>Status</dt>
-            <dd><span class="meta-status">{statusLabel[data.status] ?? data.status}</span></dd>
-            {data.period && (<><dt>Period</dt><dd>{data.period}</dd></>)}
-            {data.stack.length > 0 && (
-              <>
-                <dt>Stack</dt>
-                <dd class="tags">
-                  {data.stack.map((s) => (
-                    <span class="tag">{s}</span>
-                  ))}
-                </dd>
-              </>
-            )}
-          </dl>
-        </aside>
-        <div class="prose">
-          {blocks.filter((b) => b.body).map((b) => (
-            <h2>{b.title}</h2>
-            <p>{b.body}</p>
+  <div class="ledger ledger-single">
+    <div class="ledger-main">
+      <PageHead
+        eyebrow={eyebrow}
+        backHref="/experiments/"
+        backLabel="All experiments"
+        title={data.name}
+        subtitle={data.verb}
+        lead={data.summary}
+      >
+        <div slot="actions" class="led-actions" style="margin-top: var(--s-5);">
+          {data.links.map((l) => (
+            <a class="btn" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
+              {l.label}{l.external && <span class="arr"> ↗</span>}
+            </a>
           ))}
-          {Content && <Content />}
         </div>
-      </div>
+      </PageHead>
+
+      <section class="led-section">
+        <div class="proj-detail">
+          <aside class="meta">
+            <dl style="margin:0;">
+              <dt>Status</dt>
+              <dd><span class="meta-status">{statusLabel[data.status] ?? data.status}</span></dd>
+              {data.period && (<><dt>Period</dt><dd>{data.period}</dd></>)}
+              {data.stack.length > 0 && (
+                <>
+                  <dt>Stack</dt>
+                  <dd class="tags">
+                    {data.stack.map((s) => (
+                      <span class="tag">{s}</span>
+                    ))}
+                  </dd>
+                </>
+              )}
+            </dl>
+          </aside>
+          <div class="prose">
+            {blocks.filter((b) => b.body).map((b) => (
+              <h2>{b.title}</h2>
+              <p>{b.body}</p>
+            ))}
+            {Content && <Content />}
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 
   <Footer slot="footer" />
 </Base>

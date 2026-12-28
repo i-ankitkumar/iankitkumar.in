@@ -2,24 +2,16 @@
 /**
  * /cv — the single-page record.
  *
- * The reference design keeps everything on one scroll with six anchors.
- * That is the right shape for a recruiter who does not want to click
- * through seven pages, and it is the single most useful structural
- * idea in that design.
- *
- * This site does not lose its multi-route structure to gain it: /cv is
- * an additional view over the same collections, not a replacement for
- * them. Every entry here links to its own page, so the deep detail is
- * one click away and the SEO and llms.txt surface is untouched.
- *
- * The content is read from the same collections as every other page,
- * so nothing on this page can drift from the site it summarises.
+ * The same ledger theme as the homepage: one column, sans headings,
+ * quiet mono eyebrows, no German report furniture. The anchor list
+ * under the hero still jumps straight to a section.
  */
 import { getCollection } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import Section from '~/components/Section.astro';
+import PageHead from '~/components/PageHead.astro';
 import ExperienceCard from '~/components/ExperienceCard.astro';
 import ProjectCard from '~/components/ProjectCard.astro';
 import ExperimentCard from '~/components/ExperimentCard.astro';
@@ -45,11 +37,8 @@ const statusLabel: Record<string, string> = {
   expired: 'Expired',
 };
 
-// The anchor index at the top of the page. This is the navigation
-// device the reference design uses, and it is the reason a recruiter
-// can jump to the one part they came for.
 const anchors = [
-  { id: 'record', label: 'Record' },
+  { id: 'profile', label: 'Profile' },
   { id: 'roles', label: 'Roles' },
   { id: 'work', label: 'Work' },
   { id: 'tools', label: 'Tools' },
@@ -65,276 +54,213 @@ const anchors = [
 >
   <Nav slot="header" />
 
-  <!-- REPORT HEADER -->
-  {/* /cv does not repeat the homepage hero. The homepage is the
-      letterhead; this page is the record it points at. A recruiter who
-      read the homepage and then opened /cv used to see the same frame
-      twice before any new content.
-
-      What stays is one compact identity line, so a visitor who lands
-      on /cv directly (from a search, or from a shared link) still
-      knows whose record they are reading, and the location they need
-      for the eligibility check.
-  */}
-  <div class="perf" aria-hidden="true"></div>
-  <section class="report-hero is-compact">
-    <div class="container">
-      <div class="report-head">
-        <div>
-          <p class="doctype">Prüfprotokoll · Complete Record</p>
-
-          <h1 class="display">
-            The whole record on one page.
-          </h1>
-          <p class="lead lede">
-            Every role, every piece of shipped work, every tool and certification, in one scroll. Each entry links to its own page with the full write-up.
-          </p>
-
-          {/* Name, role, and current employer on one mono row. The
-              location is deliberately NOT here: it is already in the
-              report metadata on the right ("Ort / Location"), and
-              repeating it made this line long enough to wrap. */}
-          <p class="report-line identity-line">
-            {SITE.name} · {SITE.role} · Wolters Kluwer
-          </p>
-
-          <div class="actions">
-            <a class="btn primary" href={SITE.resumeUrl} target="_blank" rel="noopener">
-              Resume <span class="arr">↓</span>
-            </a>
-            <a class="btn" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
-            <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
-          </div>
+  <div class="ledger ledger-single">
+    <div class="ledger-main">
+      <PageHead
+        eyebrow="CV · Complete record"
+        title="The whole record on one page."
+        lead="Every role, every piece of shipped work, every tool and certification, in one scroll. Each entry links to its own page with the full write-up."
+      >
+        <div slot="actions" class="led-actions" style="margin-top: var(--s-5);">
+          <a class="btn primary" href={SITE.resumeUrl} target="_blank" rel="noopener">
+            Resume <span class="arr">↓</span>
+          </a>
+          <a class="btn" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
         </div>
+      </PageHead>
 
-        <aside class="report-meta">
-          <dl>
-            <dt>Prüfgegenstand <span class="de">/ Subject</span></dt>
-            <dd>Complete delivery record</dd>
-            <dt>Umfang <span class="de">/ Scope</span></dt>
-            <dd>{roles.length} roles · {projects.length} work records · {certs.length} certifications</dd>
-            <dt>Ort <span class="de">/ Location</span></dt>
-            <dd>{SITE.location}</dd>
-            <dt>Ausgabe <span class="de">/ Issue</span></dt>
-            <dd>2026</dd>
-          </dl>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- THE ANCHOR INDEX -->
-  <nav class="anchor-index" aria-label="Sections of this record">
-    <div class="container">
-      <ul>
+      <nav class="led-anchor-nav" aria-label="Sections of this record">
         {anchors.map((a) => (
-          <li><a href={`#${a.id}`}>{a.label}</a></li>
+          <a href={`#${a.id}`}>{a.label}</a>
         ))}
-      </ul>
-    </div>
-  </nav>
+      </nav>
 
-  <!-- A · THE RECORD -->
-  <Section
-    title="The record"
-    id="record"
-    num="A"
-    intro="Who I am, where I am, and what I am looking for. Every claim here traces to the CV."
-  >
-    <div class="record-facts">
-      <dl class="fact-grid">
-        <div>
-          <dt>Location <span class="de">/ Ort</span></dt>
-          <dd>{SITE.locationShort}</dd>
-        </div>
-        <div>
-          <dt>Status <span class="de">/ Status</span></dt>
-          <dd>{SITE.status}</dd>
-        </div>
-        <div>
-          <dt>Languages <span class="de">/ Sprachen</span></dt>
-          <dd>{SITE.languages}</dd>
-        </div>
-        <div>
-          <dt>Email <span class="de">/ E-Mail</span></dt>
-          <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-        </div>
-        <div>
-          <dt>Phone <span class="de">/ Telefon</span></dt>
-          <dd>{SITE.phone} <span class="muted">(WhatsApp, India)</span></dd>
-        </div>
-        <div>
-          <dt>Focus <span class="de">/ Schwerpunkt</span></dt>
-          <dd>Platform engineering · AI-assisted automation · MCP tooling</dd>
-        </div>
-      </dl>
-    </div>
-  </Section>
+      <Section
+        title="At a glance"
+        id="profile"
+        intro="Who I am, where I am, and what I am looking for. Every claim here traces to the CV."
+      >
+        <dl class="fact-grid">
+          <div>
+            <dt>Location</dt>
+            <dd>{SITE.locationShort}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{SITE.status}</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>{SITE.languages}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{SITE.phone} <span class="muted">(WhatsApp, India)</span></dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Cloud &amp; security engineering · AI-assisted automation · MCP tooling</dd>
+          </div>
+        </dl>
+      </Section>
 
-  <!-- B · ROLES -->
-  <Section
-    title="Roles"
-    id="roles"
-    num="B"
-    intro="Most recent first."
-  >
-    <div class="timeline">
-      {roles.map((role) => (
-        <div id={role.id}>
-          <ExperienceCard role={role} headingLevel="h3" />
+      <Section
+        title="Roles"
+        id="roles"
+        intro="Most recent first."
+      >
+        <div class="timeline">
+          {roles.map((role) => (
+            <div id={role.id}>
+              <ExperienceCard role={role} headingLevel="h3" />
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
-    {education.length > 0 && (
-      <>
-        <h3 class="sub-head">Education</h3>
+        {education.length > 0 && (
+          <>
+            <h3 class="sub-head">Education</h3>
+            <ul class="record-list">
+              {education.map((e) => (
+                <li>
+                  <span>
+                    <span class="record-list-name">{e.data.credential}, {e.data.field}</span>
+                    <span class="record-list-tag">{e.data.institution}{e.data.result ? ` · ${e.data.result}` : ''}</span>
+                    <span class="status">{e.data.period}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Section>
+
+      <Section
+        title="Work"
+        id="work"
+        intro="Shipped production work. Each entry links to the full record."
+      >
+        <div class="project-grid">
+          {projects.map((p) => (
+            <ProjectCard project={p} size="sm" headingLevel="h3" />
+          ))}
+        </div>
+        {experiments.length > 0 && (
+          <>
+            <h3 class="sub-head">Experiments <span class="muted">, in review</span></h3>
+            <div class="project-grid">
+              {experiments.map((p) => (
+                <ExperimentCard exp={p} headingLevel="h3" />
+              ))}
+            </div>
+          </>
+        )}
+      </Section>
+
+      {tools.length > 0 && (
+        <Section title="Tools" id="tools" intro="Things I built and run.">
+          <ul class="record-list">
+            {tools.map((t) => (
+              <li>
+                <a href={`/tools/${t.id}/`}>
+                  <span class="record-list-name">{t.data.name}</span>
+                  <span class="record-list-tag">{t.data.tagline}</span>
+                  <span class={`status status-${t.data.status}`}>{statusLabel[t.data.status] ?? t.data.status}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section
+        title="Certifications"
+        id="certifications"
+        intro="Current, expired, and in progress. All are verifiable at the issuer."
+      >
         <ul class="record-list">
-          {education.map((e) => (
+          {certs.map((c) => (
             <li>
-              <span>
-                <span class="record-list-name">{e.data.credential}, {e.data.field}</span>
-                <span class="record-list-tag">{e.data.institution}{e.data.result ? ` · ${e.data.result}` : ''}</span>
-                <span class="status">{e.data.period}</span>
-              </span>
+              {c.data.verifyUrl ? (
+                <a href={c.data.verifyUrl} target="_blank" rel="noopener">
+                  <span class="record-list-name">{c.data.name}</span>
+                  <span class="record-list-tag">{c.data.issuer}</span>
+                  <span class={`status status-${c.data.status}`}>{statusLabel[c.data.status] ?? c.data.status}</span>
+                </a>
+              ) : (
+                <span>
+                  <span class="record-list-name">{c.data.name}</span>
+                  <span class="record-list-tag">{c.data.issuer}</span>
+                  <span class={`status status-${c.data.status}`}>{statusLabel[c.data.status] ?? c.data.status}</span>
+                </span>
+              )}
             </li>
           ))}
         </ul>
-      </>
-    )}
-  </Section>
+      </Section>
 
-  <!-- C · WORK -->
-  <Section
-    title="Work"
-    id="work"
-    num="C"
-    intro="Shipped production work. Each entry links to the full record."
-  >
-    <div class="project-grid">
-      {projects.map((p) => (
-        <ProjectCard project={p} size="sm" headingLevel="h3" />
-      ))}
+      {publications.length > 0 && (
+        <Section
+          title="Publications"
+          id="publications"
+          intro="Peer-reviewed and conference work from the ML years, with links to the papers."
+        >
+          <ul class="record-list">
+            {publications.map((pub) => (
+              <li>
+                {pub.data.url ? (
+                  <a href={pub.data.url} target="_blank" rel="noopener">
+                    <span class="record-list-name">{pub.data.title}</span>
+                    <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
+                    <span class="status">{pub.data.date}</span>
+                  </a>
+                ) : (
+                  <span>
+                    <span class="record-list-name">{pub.data.title}</span>
+                    <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
+                    <span class="status">{pub.data.date}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title="Contact" id="contact" intro="The fastest way to reach me.">
+        <dl class="fact-grid is-2col">
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </div>
+          <div>
+            <dt>Direct</dt>
+            <dd><a href={`mailto:${SITE.emailDirect}`}>{SITE.emailDirect}</a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{SITE.phone} <span class="muted">(WhatsApp, India)</span></dd>
+          </div>
+          <div>
+            <dt>Elsewhere</dt>
+            <dd>
+              <a href={SITE.github} target="_blank" rel="noopener">GitHub</a> ·
+              <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
+              <a href={SITE.blog} target="_blank" rel="noopener">Blog</a>
+            </dd>
+          </div>
+        </dl>
+        <p class="muted" style="margin-top: var(--s-5); max-width: 62ch;">
+          {SITE.status}. Currently based in Pune, India.
+        </p>
+      </Section>
     </div>
-    {experiments.length > 0 && (
-      <>
-        <h3 class="sub-head">Experiments <span class="muted">, in review</span></h3>
-        <div class="project-grid">
-          {experiments.map((p) => (
-            <ExperimentCard exp={p} headingLevel="h3" />
-          ))}
-        </div>
-      </>
-    )}
-  </Section>
-
-  <!-- D · TOOLS -->
-  {tools.length > 0 && (
-    <Section title="Tools" id="tools" num="D" intro="Things I built and run.">
-      <ul class="record-list">
-        {tools.map((t) => (
-          <li>
-            <a href={`/tools/${t.id}/`}>
-              <span class="record-list-name">{t.data.name}</span>
-              <span class="record-list-tag">{t.data.tagline}</span>
-              <span class={`status status-${t.data.status}`}>{statusLabel[t.data.status] ?? t.data.status}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )}
-
-  <!-- E · CERTIFICATIONS -->
-  <Section
-    title="Certifications"
-    id="certifications"
-    num="E"
-    intro="Current, expired, and in progress. All are verifiable at the issuer."
-  >
-    <ul class="record-list">
-      {certs.map((c) => (
-        <li>
-          {c.data.verifyUrl ? (
-            <a href={c.data.verifyUrl} target="_blank" rel="noopener">
-              <span class="record-list-name">{c.data.name}</span>
-              <span class="record-list-tag">{c.data.issuer}</span>
-              <span class={`status status-${c.data.status}`}>{statusLabel[c.data.status] ?? c.data.status}</span>
-            </a>
-          ) : (
-            <span>
-              <span class="record-list-name">{c.data.name}</span>
-              <span class="record-list-tag">{c.data.issuer}</span>
-              <span class={`status status-${c.data.status}`}>{statusLabel[c.data.status] ?? c.data.status}</span>
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <!-- F · PUBLICATIONS -->
-  {publications.length > 0 && (
-    <Section
-      title="Publications"
-      id="publications"
-      num="F"
-      intro="Peer-reviewed and conference work from the ML years, with links to the papers."
-    >
-      <ul class="record-list">
-        {publications.map((pub) => (
-          <li>
-            {pub.data.url ? (
-              <a href={pub.data.url} target="_blank" rel="noopener">
-                <span class="record-list-name">{pub.data.title}</span>
-                <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
-                <span class="status">{pub.data.date}</span>
-              </a>
-            ) : (
-              <span>
-                <span class="record-list-name">{pub.data.title}</span>
-                <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
-                <span class="status">{pub.data.date}</span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )}
-
-  <!-- G · CONTACT -->
-  <Section title="Contact" id="contact" num="G" intro="The fastest way to reach me.">
-    <div class="record-facts">
-      {/* Four facts, so this grid is two columns rather than the
-          three-column default, which would leave a gap. */}
-      <dl class="fact-grid is-2col">
-        <div>
-          <dt>Email <span class="de">/ E-Mail</span></dt>
-          <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-        </div>
-        <div>
-          <dt>Direct <span class="de">/ Direkt</span></dt>
-          <dd><a href={`mailto:${SITE.emailDirect}`}>{SITE.emailDirect}</a></dd>
-        </div>
-        <div>
-          <dt>Phone <span class="de">/ Telefon</span></dt>
-          <dd>{SITE.phone} <span class="muted">(WhatsApp, India)</span></dd>
-        </div>
-        <div>
-          <dt>Elsewhere <span class="de">/ Andere</span></dt>
-          <dd>
-            <a href={SITE.github} target="_blank" rel="noopener">GitHub</a> ·
-            <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
-            <a href={SITE.blog} target="_blank" rel="noopener">Blog</a>
-          </dd>
-        </div>
-      </dl>
-      <p class="muted" style="margin-top: var(--s-5); max-width: 62ch;">
-        {SITE.status}. Currently based in Pune, India.
-      </p>
-    </div>
-  </Section>
+  </div>
 
   <Footer slot="footer" />
 </Base>

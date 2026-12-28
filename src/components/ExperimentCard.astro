@@ -30,8 +30,10 @@ const statusLabel: Record<string, string> = {
 ---
 
 <a class="project-card reveal" href={`/experiments/${id}/`} data-confirm={data.confirm || undefined}>
-  <span class="type">{data.type ?? categoryLabel[data.category] ?? data.category}</span>
-  <span class="status">{statusLabel[data.status] ?? data.status}</span>
+  <div class="card-top">
+    <span class="type">{data.type ?? categoryLabel[data.category] ?? data.category}</span>
+    <span class="status">{statusLabel[data.status] ?? data.status}</span>
+  </div>
   {/* The verb: a short imperative phrase stating what the record does.
       It groups with the name so the two read as one block. */}
   <div class="verb-block">

@@ -4,32 +4,33 @@ import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import ProjectCard from '~/components/ProjectCard.astro';
-import ReportHead from '~/components/ReportHead.astro';
+import PageHead from '~/components/PageHead.astro';
 import { SITE } from '~/lib/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const CURRENT_DIRECTION = 'ai-office-stack';
-
 ---
 
 <Base title="Work" description={`Security, cloud and infrastructure work by ${SITE.name}: Splunk multi-site migration, SOC2 dashboards, Azure tenant governance, global endpoint operations and ML security research.`}>
   <Nav slot="header" />
 
-  <ReportHead
-    reportType={`Prüfprotokoll · Work Register · ${projects.length} entries`}
-    title="Selected work, ranked by how much I would defend it."
-    lead="Production work first, research and personal work last. Every entry has a problem, an architecture, an implementation, and a result — the same shape I would use to brief a hiring manager."
-  />
+  <div class="ledger ledger-single">
+    <div class="ledger-main">
+      <PageHead
+        eyebrow={`Work · ${projects.length} records`}
+        title="Selected work, ranked by how much I would defend it."
+        lead="Production work first, research and personal work last. Every entry has a problem, an architecture, an implementation, and a result — the same shape I would use to brief a hiring manager."
+      />
 
-  <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">
-    <div class="container">
-      <div class="project-grid">
-        {projects.map((p) => (
-          <ProjectCard project={p} isCurrent={p.id === CURRENT_DIRECTION} />
-        ))}
-      </div>
+      <section class="led-section" id="work-list">
+        <div class="project-grid">
+          {projects.map((p) => (
+            <ProjectCard project={p} isCurrent={p.id === CURRENT_DIRECTION} />
+          ))}
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 
   <Footer slot="footer" />
 </Base>

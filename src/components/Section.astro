@@ -3,22 +3,15 @@ export interface Props {
   title: string;
   intro?: string;
   id?: string;
-  /** Register letter for the report ("A", "B", ...). */
-  num?: string;
 }
 
-const { title, intro, id, num } = Astro.props;
+const { title, intro, id } = Astro.props;
 ---
 
-<section class="page-section" id={id} aria-labelledby={id ? `${id}-heading` : undefined}>
-  <div class="container">
-    <header class="section-head">
-      <div class="section-head-main">
-        {num && <span class="section-num" aria-hidden="true">{num}</span>}
-        <h2 class="title" id={id ? `${id}-heading` : undefined}>{title}</h2>
-      </div>
-      {intro && <p class="section-intro">{intro}</p>}
-    </header>
-    <slot />
-  </div>
+<section class="led-section" id={id} aria-labelledby={id ? `${id}-heading` : undefined}>
+  <header class="led-sec-head">
+    <h2 class="led-sec-title" id={id ? `${id}-heading` : undefined}>{title}</h2>
+  </header>
+  {intro && <p class="led-sec-sub">{intro}</p>}
+  <slot />
 </section>

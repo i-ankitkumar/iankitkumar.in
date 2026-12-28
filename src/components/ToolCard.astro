@@ -21,8 +21,10 @@ const statusLabel: Record<string, string> = {
 ---
 
 <article class="project-card reveal" data-confirm={data.confirm || undefined}>
-  <span class="type">Tool</span>
-  <span class="status">{statusLabel[data.status] ?? data.status}</span>
+  <div class="card-top">
+    <span class="type">Tool</span>
+    <span class="status">{statusLabel[data.status] ?? data.status}</span>
+  </div>
   {/* The verb: a short imperative phrase stating what the record does.
       It groups with the name so the two read as one block. */}
   <div class="verb-block">

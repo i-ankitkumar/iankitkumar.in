@@ -63,7 +63,7 @@ The product ships across three repos. They share the audience, positioning, evid
 - **Deploy**: `npx wrangler pages deploy dist --project-name=iankitkumar-in --branch=main --commit-dirty=true` (CF Pages Git integration also wired)
 - **Local dev**: `npm install && npm run dev` (Astro at `localhost:4321`); `npm run build` produces `dist/`; `npm run preview` serves the built site
 - **Customization point**: `src/content/` collections (`experiences/`, `projects/`, `certs/`, `experiments/`, `tools/`). Every visible fact has frontmatter; the schema is the source of truth
-- **Visual register**: inspection report. A warm paper sheet (`#F8F6EF`) with ink-black rules, IBM Plex Sans reading and IBM Plex Mono measuring. The page is structured as a Prüfprotokoll: letterhead, report metadata, a measured-values table with verdicts, ruled entries, and a verification stamp. Two accent hues only: blue for a passed verdict, rust for one still open. The report is ruled, not rounded — radii stay at 2-3px
+- **Visual register**: ledger. Every page uses one warm ink-and-paper theme (`#F8F6EF` light, `#171614` dark) with hairline rules, IBM Plex Sans reading and IBM Plex Mono for labels and metadata. The homepage is a two-column ledger with a sticky index rail; inner pages reuse the same single content column, row rules, and type scale. Two accent hues only: blue for a passed state, rust for one still open. The system is ruled, not rounded; radii stay at 2-3px. No German report furniture.
 - **What this surface does NOT do**: it does not host the blog (separate repo), generate the SVG cards (Surface 1), or run a backend. All interactivity is client-side JS (theme toggle, scroll-reveal)
 
 ### Surface 3 — Blog at blog.iankitkumar.in (separate repo, not in this workspace)
@@ -92,9 +92,8 @@ The product ships across three repos. They share the audience, positioning, evid
 - EU Blue Card eligibility is **not published on any public surface**, including this site's `resume.pdf`. It is a legal status that depends on a job offer: the employer sponsors it, and the applicant applies at the German embassy in Mumbai only once an offer is in hand. Publishing "EU Blue Card eligible" before then states a status that is not yet true, so the surface states relocation status ("relocating to Germany") instead and says nothing about eligibility. This decision came from Ankit on 2026-11-06, superseding the earlier rule that the claim should be stated strongly.
 - Location is **Pune** for the v2 site (matches the work entries on the CV and the recent memory note about CV/LinkedIn being updated). The CV header still says Mumbai; that is a separate live document.
 - Generated artifacts in content collections are committed and tracked; the public assets in `public/` are copied from the existing live repo and are also committed.
-- The **inspection-report register is the binding product direction for this surface**: warm paper ground, ink rules, IBM Plex Sans and IBM Plex Mono, blue for a passed verdict and rust for an open one, ruled entries instead of shadow-as-border cards. This replaces the earlier monochrome-precision constraint and was chosen by Ankit from five presented directions. The profile card (Surface 1) keeps its own terminal register; that does not license this surface to follow it, and the report register does not license that surface to abandon terminal.
-- The report metaphor is structural, not decorative: measured values, verdicts, report metadata, and the verification stamp each carry real content. A column of invented tolerances or thresholds is forbidden — there is no source-backed numeric `Grenzwert` in the CV or the content collections, so the site shows measured values and their verdicts instead.
-- Site copy stays English. German appears only as report furniture (Prüfprotokoll, Prüfgegenstand, Ausgabe), always alongside its English meaning.
+- The **ledger theme is the binding product direction for this surface**: one warm ink-and-paper theme across every page, hairline rules, IBM Plex Sans headings/prose and IBM Plex Mono labels, blue for a passed state and rust for an open one, ruled rows instead of floating cards. This extends the homepage theme that Ankit approved to every page. The profile card (Surface 1) keeps its own terminal register.
+- Site copy stays English. No German report furniture appears on the site.
 
 **Deliberately undecided (do not invent in future work):**
 
@@ -106,7 +105,7 @@ The product ships across three repos. They share the audience, positioning, evid
 
 ## Brand Commitments
 
-- **The inspection-report register is binding.** Warm paper sheet, ink rules, IBM Plex Sans + IBM Plex Mono, blue for a passed verdict and rust for an open one, ruled entries, a measured-values table, and a verification stamp. Three type weights only (400 read / 500 interact / 600 announce). Restrained motion. Future work preserves this form factor unless the user explicitly reopens the brand.
+- **The ledger theme is binding.** Warm paper ground, ink rules, IBM Plex Sans + IBM Plex Mono, blue for a passed state and rust for an open one, ruled rows, and one page shell across the site. Three type weights only (400 read / 500 interact / 600 announce). Restrained motion. Future work preserves this form factor unless the user explicitly reopens the brand.
 - **Real name and identity.** "Ankit Kumar", handle `i-ankitkumar`. These are the brand; fictional personas are not.
 - **Honest voice.** No marketing copy. If a statement is a fact (cert, language level, relocation status), it is stated as a fact. If it is a value claim, it is softened or omitted. Anything still under review carries a `verify` badge.
 - **Premium dark + light themes.** Light is the default; dark is co-equal and both are first-class. Both pass WCAG AA contrast.

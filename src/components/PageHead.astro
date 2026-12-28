@@ -1,0 +1,37 @@
+---
+/**
+ * Inner-page hero, in the ledger voice of the homepage.
+ *
+ * Optional back link, a quiet mono eyebrow, a sans headline, an optional
+ * mono subtitle (the one-line verb of a record), and a lead. No document
+ * furniture, no perforation strip, no German labels.
+ */
+export interface Props {
+  eyebrow?: string;
+  /** The page's single h1. */
+  title: string;
+  /** Optional mono line under the title, e.g. the record's verb. */
+  subtitle?: string;
+  lead?: string;
+  /** Optional "← back" link, rendered opposite the eyebrow. */
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { eyebrow, title, subtitle, lead, backHref, backLabel } = Astro.props;
+---
+
+<section class="led-section led-overview led-page-hero">
+  {(eyebrow || backHref) && (
+    <div class="led-page-top">
+      {eyebrow && <p class="led-eyebrow">{eyebrow}</p>}
+      {backHref && (
+        <a href={backHref} class="led-back">← {backLabel}</a>
+      )}
+    </div>
+  )}
+  <h1 class="led-display">{title}</h1>
+  {subtitle && <p class="led-page-sub">{subtitle}</p>}
+  {lead && <p class="led-lede">{lead}</p>}
+  <slot name="actions" />
+</section>

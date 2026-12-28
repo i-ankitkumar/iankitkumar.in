@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
-import ReportHead from '~/components/ReportHead.astro';
+import PageHead from '~/components/PageHead.astro';
 
 export async function getStaticPaths() {
   const tools = await getCollection('tools');
@@ -27,94 +27,96 @@ const statusLabel: Record<string, string> = {
 <Base title={data.name} description={data.summary}>
   <Nav slot="header" />
 
-  <ReportHead
-    reportType="Prüfprotokoll · Tool Record"
-    backHref="/tools/"
-    backLabel="All tools"
-    title={data.name}
-    subtitle={data.verb}
-    lead={`${data.tagline}. ${data.summary}`}
-  >
-    <div slot="actions" class="actions" style="margin-top: var(--s-5);">
-      {data.links.map((l) => (
-        <a class="btn" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
-          {l.label}{l.external && <span class="arr"> ↗</span>}
-        </a>
-      ))}
-    </div>
-    {data.screenshot && (
-      <figure class="record-figure">
-        <img
-          src={data.screenshot}
-          alt={`${data.name} dashboard`}
-          width="1640"
-          height="1153"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-    )}
-    {data.telegram_card && (
-      <figure class="record-figure" style="max-width: 420px;">
-        <img
-          src={data.telegram_card}
-          alt={`The approval message ${data.name} sends`}
-          width="800"
-          height="479"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption class="muted" style="font-family: var(--font-mono); font-size: var(--t-xs); margin-top: var(--s-3);">
-          The approval message the bot sends. Nothing reaches the kitty until you tap a button.
-        </figcaption>
-      </figure>
-    )}
-  </ReportHead>
+  <div class="ledger ledger-single">
+    <div class="ledger-main">
+      <PageHead
+        eyebrow={`Tool · ${statusLabel[data.status] ?? data.status}`}
+        backHref="/tools/"
+        backLabel="All tools"
+        title={data.name}
+        subtitle={data.verb}
+        lead={data.summary}
+      >
+        <div slot="actions" class="led-actions" style="margin-top: var(--s-5);">
+          {data.links.map((l) => (
+            <a class="btn" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>
+              {l.label}{l.external && <span class="arr"> ↗</span>}
+            </a>
+          ))}
+        </div>
+      </PageHead>
 
-  <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">
-    <div class="container">
-      <div class="proj-detail">
-        <aside class="meta">
-          <dl style="margin:0;">
-            <dt>Status</dt>
-            <dd><span class="meta-status">{statusLabel[data.status] ?? data.status}</span></dd>
-            {data.stack.length > 0 && (
+      <section class="led-section">
+        {data.screenshot && (
+          <figure class="record-figure">
+            <img
+              src={data.screenshot}
+              alt={`${data.name} dashboard`}
+              width="1640"
+              height="1153"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+        {data.telegram_card && (
+          <figure class="record-figure" style="max-width: 420px;">
+            <img
+              src={data.telegram_card}
+              alt={`The approval message ${data.name} sends`}
+              width="800"
+              height="479"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="muted" style="font-family: var(--font-mono); font-size: var(--t-xs); margin-top: var(--s-3);">
+              The approval message the bot sends. Nothing reaches the kitty until you tap a button.
+            </figcaption>
+          </figure>
+        )}
+        <div class="proj-detail">
+          <aside class="meta">
+            <dl style="margin:0;">
+              <dt>Status</dt>
+              <dd><span class="meta-status">{statusLabel[data.status] ?? data.status}</span></dd>
+              {data.stack.length > 0 && (
+                <>
+                  <dt>Stack</dt>
+                  <dd class="tags">
+                    {data.stack.map((s) => (
+                      <span class="tag">{s}</span>
+                    ))}
+                  </dd>
+                </>
+              )}
+            </dl>
+          </aside>
+          <div class="prose">
+            {data.problem && (
               <>
-                <dt>Stack</dt>
-                <dd class="tags">
-                  {data.stack.map((s) => (
-                    <span class="tag">{s}</span>
-                  ))}
-                </dd>
+                <h2>Problem</h2>
+                <p>{data.problem}</p>
               </>
             )}
-          </dl>
-        </aside>
-        <div class="prose">
-          {data.problem && (
-            <>
-              <h2>Problem</h2>
-              <p>{data.problem}</p>
-            </>
-          )}
-          {data.approach && (
-            <>
-              <h2>Approach</h2>
-              <p>{data.approach}</p>
-            </>
-          )}
-          {data.how.length > 0 && (
-            <>
-              <h2>How it works</h2>
-              <ul>
-                {data.how.map((item) => <li>{item}</li>)}
-              </ul>
-            </>
-          )}
+            {data.approach && (
+              <>
+                <h2>Approach</h2>
+                <p>{data.approach}</p>
+              </>
+            )}
+            {data.how.length > 0 && (
+              <>
+                <h2>How it works</h2>
+                <ul>
+                  {data.how.map((item) => <li>{item}</li>)}
+                </ul>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
 
   <Footer slot="footer" />
 </Base>

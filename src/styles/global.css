@@ -1,12 +1,13 @@
 @import './tokens.css';
 
 /* ==================================================================
-   iankitkumar.in — Inspection Report system
+   iankitkumar.in — ledger theme
 
-   The page is a record sheet: a letterhead, measured values with a
-   verdict, ruled entries instead of floating cards. IBM Plex Mono
-   carries the document chrome (labels, values, metadata); IBM Plex
-   Sans carries the prose so long text stays readable.
+   Every page uses the same ledger: a warm ink-and-paper palette, thin
+   rules, a sticky index rail on the homepage, and single-column record
+   rows elsewhere. IBM Plex Mono carries labels and metadata; IBM Plex
+   Sans carries headings and prose. The shared ledger rules live in
+   ledger.css, imported right after this file.
    ================================================================== */
 
 /* ------------------------------------------------------------------
@@ -1115,11 +1116,7 @@ code, pre, .mono { font-family: var(--font-mono); }
   color: var(--muted);
 }
 
-/* The ledger footer.
-   The homepage is a ledger, not a register, so its footer drops the
-   "Prüfprotokoll" doctype and the heavy rule. Ending the page by
-   switching back into the register's world would undo the change the
-   page just made. The other pages keep the register footer. */
+/* The ledger footer, shared by every page. */
 .site-footer.is-ledger {
   border-top: 1px solid var(--rule);
   margin-top: 0;
@@ -1519,7 +1516,7 @@ code, pre, .mono { font-family: var(--font-mono); }
 }
 
 /* ------------------------------------------------------------------
-   Report chrome — register letters, footer letterhead, stamp
+   Legacy shared bits still used on ledger pages (footer, record lists)
    ------------------------------------------------------------------ */
 .section-head-main {
   display: flex;
@@ -1567,12 +1564,6 @@ code, pre, .mono { font-family: var(--font-mono); }
   margin: var(--s-4) 0 0;
 }
 .report-line strong { color: var(--fg-soft); font-weight: 600; }
-
-/* Paired German chrome: the English label leads, the German follows. */
-.report-meta dt .de {
-  font-weight: 400;
-  color: var(--muted);
-}
 
 /* The inspector's signature line */
 .sig { margin-top: var(--s-5); }
@@ -1779,11 +1770,6 @@ code, pre, .mono { font-family: var(--font-mono); }
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: var(--s-2);
-}
-
-.fact-grid dt .de {
-  font-weight: 400;
-  color: var(--muted);
 }
 
 .fact-grid dd {

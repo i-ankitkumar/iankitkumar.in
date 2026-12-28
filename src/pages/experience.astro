@@ -4,84 +4,85 @@ import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import ExperienceCard from '~/components/ExperienceCard.astro';
-import ReportHead from '~/components/ReportHead.astro';
+import PageHead from '~/components/PageHead.astro';
 import Section from '~/components/Section.astro';
 import { SITE } from '~/lib/site';
 
 const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const education = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
 const publications = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
-
 ---
 
 <Base title="Experience" description={`Career timeline for ${SITE.name}: Wolters Kluwer and Colgate-Palmolive, with focus on Splunk, Azure, Terraform, and reliability engineering.`}>
   <Nav slot="header" />
 
-  <ReportHead
-    reportType={`Prüfprotokoll · Experience Register · ${roles.length} roles`}
-    title="Where I've worked, what I owned."
-    lead="Most recent first. Each role has a one-line summary, the work I owned, and the tools I used."
-  />
+  <div class="ledger ledger-single">
+    <div class="ledger-main">
+      <PageHead
+        eyebrow={`Experience · ${roles.length} roles`}
+        title="Where I've worked, what I owned."
+        lead="Most recent first. Each role has a one-line summary, the work I owned, and the tools I used."
+      />
 
-  <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">
-    <div class="container">
-      <div class="timeline">
-        {roles.map((role) => (
-          <div id={role.id}>
-            <ExperienceCard role={role} />
-          </div>
-        ))}
-      </div>
+      <section class="led-section" id="roles">
+        <div class="timeline">
+          {roles.map((role) => (
+            <div id={role.id}>
+              <ExperienceCard role={role} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {education.length > 0 && (
+        <Section
+          id="education"
+          title="Education"
+          intro="Both degrees are in computer engineering, from Mumbai."
+        >
+          <ul class="record-list">
+            {education.map((e) => (
+              <li>
+                <span>
+                  <span class="record-list-name">{e.data.credential}, {e.data.field}</span>
+                  <span class="record-list-tag">{e.data.institution}{e.data.result ? ` · ${e.data.result}` : ''}</span>
+                  <span class="status">{e.data.period}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {publications.length > 0 && (
+        <Section
+          id="publications"
+          title="Publications"
+          intro="Peer-reviewed work from the ML years, with links to the papers."
+        >
+          <ul class="record-list">
+            {publications.map((pub) => (
+              <li>
+                {pub.data.url ? (
+                  <a href={pub.data.url} target="_blank" rel="noopener">
+                    <span class="record-list-name">{pub.data.title}</span>
+                    <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
+                    <span class="status">{pub.data.date}</span>
+                  </a>
+                ) : (
+                  <span>
+                    <span class="record-list-name">{pub.data.title}</span>
+                    <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
+                    <span class="status">{pub.data.date}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </div>
-  </section>
-
-  {education.length > 0 && (
-    <Section
-      id="education"
-      title="Education"
-      intro="Both degrees are in computer engineering, from Mumbai."
-    >
-      <ul class="record-list">
-        {education.map((e) => (
-          <li>
-            <span>
-              <span class="record-list-name">{e.data.credential}, {e.data.field}</span>
-              <span class="record-list-tag">{e.data.institution}{e.data.result ? ` · ${e.data.result}` : ''}</span>
-              <span class="status">{e.data.period}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )}
-
-  {publications.length > 0 && (
-    <Section
-      id="publications"
-      title="Publications"
-      intro="Peer-reviewed work from the ML years, with links to the papers."
-    >
-      <ul class="record-list">
-        {publications.map((pub) => (
-          <li>
-            {pub.data.url ? (
-              <a href={pub.data.url} target="_blank" rel="noopener">
-                <span class="record-list-name">{pub.data.title}</span>
-                <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
-                <span class="status">{pub.data.date}</span>
-              </a>
-            ) : (
-              <span>
-                <span class="record-list-name">{pub.data.title}</span>
-                <span class="record-list-tag">{pub.data.venue}{pub.data.detail ? ` · ${pub.data.detail}` : ''}</span>
-                <span class="status">{pub.data.date}</span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )}
+  </div>
 
   <Footer slot="footer" />
 </Base>

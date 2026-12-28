@@ -4,32 +4,33 @@ import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import ExperimentCard from '~/components/ExperimentCard.astro';
-import ReportHead from '~/components/ReportHead.astro';
+import PageHead from '~/components/PageHead.astro';
 import { SITE } from '~/lib/site';
 
 const experiments = (await getCollection('experiments')).sort((a, b) => a.data.order - b.data.order);
-
 ---
 
 <Base title="Experiments" description={`Security and AI engineering experiments by ${SITE.name}: MCP servers, AI-assisted Splunk tooling, and security automation.`}>
   <Nav slot="header" />
 
-  <ReportHead
-    reportType={`Prüfprotokoll · Experiments · ${experiments.length} entries`}
-    title="Security and AI engineering, outside the day job."
-    lead="The work that takes me from infrastructure engineering toward security tooling and AI engineering. Both entries are experimental — the direction is tested, the production claims are not, and neither is presented as shipped."
-  />
+  <div class="ledger ledger-single">
+    <div class="ledger-main">
+      <PageHead
+        eyebrow={`Experiments · ${experiments.length} in review`}
+        title="Security and AI engineering, outside the day job."
+        lead="The work that takes me from infrastructure engineering toward security tooling and AI engineering. Both entries are experimental — the direction is tested, the production claims are not, and neither is presented as shipped."
+      />
 
-  <section class="page-section" style="padding-block: var(--s-5) var(--s-9);">
-    <div class="container">
-      <div class="project-grid">
-        {experiments.map((exp) => <ExperimentCard exp={exp} />)}
-      </div>
-      <p class="muted" style="margin-top: var(--s-6); max-width: 60ch;">
-        {experiments.length} experiment{experiments.length === 1 ? '' : 's'} in this category right now. New ones land here as they're prototyped.
-      </p>
+      <section class="led-section" id="experiment-list">
+        <div class="project-grid">
+          {experiments.map((exp) => <ExperimentCard exp={exp} />)}
+        </div>
+        <p class="muted" style="margin-top: var(--s-6); max-width: 60ch;">
+          {experiments.length} experiment{experiments.length === 1 ? '' : 's'} in this category right now. New ones land here as they're prototyped.
+        </p>
+      </section>
     </div>
-  </section>
+  </div>
 
   <Footer slot="footer" />
 </Base>

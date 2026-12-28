@@ -1,6 +1,6 @@
 ---
 name: iankitkumar.in
-description: Inspection Report register. Warm paper sheet, ink rules, IBM Plex Sans and Mono, blue for a passed verdict.
+description: Ledger theme. Warm paper ground, ink rules, IBM Plex Sans and Mono, blue for a passed state.
 
 colors:
   sheet: "#F8F6EF"
@@ -104,16 +104,15 @@ A personal engineering portfolio for an infrastructure engineer moving into soft
 engineering. The audience is a recruiter skimming for five seconds, then a hiring manager
 reading for two minutes. Every visual decision serves that order.
 
-The system is the **Inspection Report** register: a warm paper sheet, ink-black rules, IBM Plex
-Sans for reading and IBM Plex Mono for measuring. The page is a Prüfprotokoll — letterhead,
-report metadata, a measured-values table with verdicts, ruled entries, a verification stamp.
-It was chosen by Ankit from five presented directions and replaced the earlier monochrome Geist
-system. It is binding.
+The system is a **ledger**: a warm ink-and-paper theme, hairline rules, IBM Plex Sans for
+reading and IBM Plex Mono for measuring. The homepage pairs a narrow sticky index rail with a
+content column; inner pages reuse the same content column, row rules, type scale, and footer in
+a single column. The ledger theme is binding across every page. No German report furniture is
+used anywhere on the site.
 
-The metaphor is structural, not decorative. Every part of it carries content: the metadata block
-states what was inspected, the measured-values table states what was found, the verdict column
-states whether it passed, and the stamp closes the document. A report with no measurements in it
-is decoration, which is why there is no invented tolerance column.
+Status colours are meaning, not decoration: blue marks a passed or live state, rust marks an
+open or in-progress one, and every colour is paired with its word. Measurements and counts come
+from content collections or the CV; no numeric claim is invented for layout.
 
 Light and dark are equal citizens. Both ship from the same token names, swapped at
 `:root[data-theme='dark']`, with a `prefers-color-scheme` fallback for users who have not chosen.
@@ -267,9 +266,8 @@ typed in, so adding a project cannot desync the strip. The labels carry a fixed 
 the four numbers sit on one baseline regardless of label length.
 
 **Fact grid.** Identity facts live in a ruled grid of labelled cells, never in a paragraph:
-Location, Status, Languages, Focus. The English label leads and the German follows in the `.de`
-span, which carries `--muted` (5.01:1 light, 6.02:1 dark), never `--rule` — the rule is a
-decorative hairline at 1.61:1 and fails AA as text.
+Location, Status, Languages, Focus. Labels carry `--muted` (5.01:1 light, 6.02:1 dark), never
+`--rule` — the rule is a decorative hairline at 1.61:1 and fails AA as text.
 
 The column count is fixed rather than `auto-fit`, so the cell count divides evenly and the
 vertical hairline lands only on the cells that have a left neighbour. Six facts use three
@@ -282,8 +280,8 @@ saturated raster mark reads as pasted-in clipart on a ruled paper sheet, and hot
 asset from a corporate CDN is fragile and a licensing question. The mark is decorative and
 `aria-hidden`; the employer name is always rendered as text beside it.
 
-**The single-page record.** `/cv` holds the whole record in one scroll, with six anchored
-sections and a ruled anchor index under the letterhead. It is an additional view over the same
+**The single-page record.** `/cv` holds the whole record in one scroll, with seven anchored
+sections and a compact anchor index under the ledger hero. It is an additional view over the same
 content collections, not a replacement for the multi-route structure: the deep pages, the
 sitemap, and llms.txt are untouched, and every entry on `/cv` links to its own page.
 
