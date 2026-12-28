@@ -45,7 +45,7 @@
   <text x="72" y="238"
         font-family="IBM Plex Sans,DejaVu Sans,sans-serif"
         font-size="58" font-weight="600" letter-spacing="-1.9"
-        fill="#1C1B16">Shipping software</text>
+        fill="#1C1B16">Security, cloud</text>
   <text x="72" y="300"
         font-family="IBM Plex Sans,DejaVu Sans,sans-serif"
         font-size="58" font-weight="600" letter-spacing="-1.9"
@@ -55,7 +55,7 @@
   <text x="72" y="352"
         font-family="IBM Plex Sans,DejaVu Sans,sans-serif"
         font-size="24"
-        fill="#3A382F">Infrastructure engineer &#8594; Software &amp; AI Engineering.</text>
+        fill="#3A382F">Cloud &amp; security engineer &#183; DevOps, CloudOps &amp; AI.</text>
 
   <!-- Measured-values strip: the report's evidence, grounded in the record -->
   <g transform="translate(72, 392)">
@@ -65,10 +65,10 @@
       <text x="0" y="60" font-size="13" font-weight="400" letter-spacing="1" fill="#6E6A5C">ENDPOINTS</text>
       <text x="166" y="38" font-size="34" font-weight="500" letter-spacing="-0.5" fill="#1C1B16">99.9%</text>
       <text x="166" y="60" font-size="13" font-weight="400" letter-spacing="1" fill="#6E6A5C">UPGRADE SUCCESS</text>
-      <text x="322" y="38" font-size="34" font-weight="500" letter-spacing="-0.5" fill="#1C1B16">15 min</text>
-      <text x="322" y="60" font-size="13" font-weight="400" letter-spacing="1" fill="#6E6A5C">TURNAROUND</text>
-      <text x="470" y="38" font-size="34" font-weight="500" letter-spacing="-0.5" fill="#1C1B16">35%</text>
-      <text x="470" y="60" font-size="13" font-weight="400" letter-spacing="1" fill="#6E6A5C">AZURE COST</text>
+      <text x="322" y="38" font-size="34" font-weight="500" letter-spacing="-0.5" fill="#1C1B16">2,500+</text>
+      <text x="322" y="60" font-size="13" font-weight="400" letter-spacing="1" fill="#6E6A5C">SUBSCRIPTIONS</text>
+      <text x="470" y="38" font-size="34" font-weight="500" letter-spacing="-0.5" fill="#1C1B16">15 min</text>
+      <text x="470" y="60" font-size="13" font-weight="400" letter-spacing="1" fill="#6E6A5C">PROVISIONING</text>
     </g>
   </g>
 
@@ -77,7 +77,7 @@
   <text x="72" y="550"
         font-family="IBM Plex Mono,DejaVu Sans Mono,monospace"
         font-size="15" font-weight="500" letter-spacing="1.2"
-        fill="#6E6A5C">Open to software &amp; AI engineering roles in Germany</text>
+        fill="#6E6A5C">Open to IT Security, DevOps, CloudOps &amp; AI roles in Germany</text>
   <text x="72" y="580"
         font-family="IBM Plex Mono,DejaVu Sans Mono,monospace"
         font-size="15" font-weight="500" letter-spacing="1.2"
@@ -103,7 +103,7 @@
     <text x="121" y="382" text-anchor="middle"
           font-family="IBM Plex Mono,DejaVu Sans Mono,monospace"
           font-size="12.5" font-weight="400" letter-spacing="0.6"
-          fill="#6E6A5C">INFRASTRUCTURE ENGINEER</text>
+          fill="#6E6A5C">CLOUD &amp; SECURITY ENGINEER</text>
 
     <line x1="26" y1="406" x2="216" y2="406" stroke="#1C1B16" stroke-opacity="0.14" stroke-width="1.5"/>
 
