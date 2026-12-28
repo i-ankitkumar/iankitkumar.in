@@ -1,8 +1,8 @@
 ---
-company: "Colgate Global Business Services"
-role: "Executive Associate — Global Endpoints & Patching"
+company: "Colgate-Palmolive"
+role: "End User Computing Technical Specialist"
 period: "Aug 2021 – Jul 2022"
-duration: "1 yr"
+duration: "11 mos"
 location: "Mumbai, India"
 current: false
 order: 30

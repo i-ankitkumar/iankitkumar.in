@@ -303,7 +303,7 @@ li b { color: var(--fg); font-weight: 600; }
   align-items: baseline;
   justify-content: space-between;
   gap: 3mm;
-  padding: 0.92mm 0;
+  padding: 0.25mm 0;
   border-bottom: 0.5pt solid var(--rule);
 }
 

@@ -1,6 +1,6 @@
 # Ankit Kumar
 
-> Infrastructure engineer at Wolters Kluwer shipping software and AI tooling. Splunk multi-site clusters, Azure, AWS, Terraform at work; MCP, AI-assisted ops, and a multi-agent dev environment (Paperclip + Honcho + GitNexus + Hermes) outside it. Based in Pune, India, relocating to Germany. Open to software and AI engineering roles in Germany.
+> Infrastructure engineer at Wolters Kluwer building small deterministic tools for infrastructure: Terraform security scanning, incident reconstruction, policy Q&A, Azure pipeline generation and DevOps automation. Splunk multi-site clusters, Azure, AWS and Terraform at work. Based in Pune, India, relocating to Germany. Open to DevOps, Cloud and SRE roles in Germany.
 
 ## About
 
@@ -18,7 +18,7 @@
 - [Subscription migration across 25 Azure tenants](https://iankitkumar.in/work/subscription-migration/): 2.5–3 month program; 200–300 subscriptions migrated under standard governance policies.
 - [Tech-debt scanning across 2,500+ subscriptions](https://iankitkumar.in/work/tech-debt-scanning/): Python + PowerShell; 2,000+ flagged resources resolved on demand.
 - [Splunk dashboards for SOC2 + financial reporting](https://iankitkumar.in/work/soc2-dashboards/): Audit-ready telemetry and financial compliance reporting.
-- [Global Windows endpoint operations](https://iankitkumar.in/work/global-endpoints/): 20K+ endpoints, 79 factories, 70 countries (Colgate GBS).
+- [Global Windows endpoint operations](https://iankitkumar.in/work/global-endpoints/): 20K+ endpoints, 79 factories, 70 countries (Colgate-Palmolive).
 
 ## Selected Projects (security / ML research)
 
@@ -41,9 +41,14 @@
 - [MCP server: Splunk query planner](https://iankitkumar.in/experiments/): TypeScript Model Context Protocol server exposing SPL authoring and indexer cluster health to LLM clients.
 - [AI-assisted triage for Splunk security alerts](https://iankitkumar.in/experiments/): Python pipeline that turns LLM structured output into enriched Splunk notable events (severity, MITRE ATT&CK, next step).
 
-## Tools (open source, built to stop doing something by hand)
+## Tools (open source, deterministic first, MIT licensed)
 
-- [kittybot](https://iankitkumar.in/tools/kittybot/): Telegram bot that pulls grocery orders from Swiggy Instamart, Zepto, Blinkit and BigBasket, and writes the shared expenses to Kittysplit — only after you approve every split. Python, aiogram, MCP/OAuth, read-only adapters. [Source](https://github.com/i-ankitkumar/kittybot)
+- [tfscan](https://iankitkumar.in/tools/tfscan/): static security scanner for Terraform — deterministic AWS and Azure rules, severity-ranked report, CI-gate usable. Optional AI pass explains a finding; the model never decides what is wrong. [Source](https://github.com/i-ankitkumar/terraform-security-scanner)
+- [incidentlens](https://iankitkumar.in/tools/incidentlens/): reconstructs a cascading incident from raw alerts and logs — deterministic root-cause heuristic and blast-radius count from timestamps and severities. Optional AI narrative. [Source](https://github.com/i-ankitkumar/ai-incident-summarizer)
+- [policyrag](https://iankitkumar.in/tools/policyrag/): RAG over internal policy documents with TF-IDF retrieval and exact citations — no vector database, no embedding API, nothing to configure. [Source](https://github.com/i-ankitkumar/compliance-policy-bot)
+- [azpipegen](https://iankitkumar.in/tools/azpipegen/): plain English to a working azure-pipelines.yml from a deterministic library of current task definitions. [Source](https://github.com/i-ankitkumar/azure-pipeline-generator)
+- [n8n hub](https://iankitkumar.in/tools/n8n-hub/): five importable n8n DevOps workflows (CI failure alert, PR triage, Terraform drift, tfscan digest, on-call bootstrap) plus n8nhublint. [Source](https://github.com/i-ankitkumar/n8n-devops-automation-hub)
+- [kittybot](https://iankitkumar.in/tools/kittybot/): Telegram bot that pulls grocery orders from Swiggy Instamart, Zepto, Blinkit and BigBasket, and writes the shared expenses to Kittysplit — only after you approve every split. [Source](https://github.com/i-ankitkumar/kittybot)
 - [All tools](https://iankitkumar.in/tools/)
 
 ## Certifications
@@ -70,7 +75,7 @@
 
 - Wolters Kluwer (Apr 2024 – present, Pune) — IT Infrastructure & Operations Analyst — DevOps & Cloud. Splunk multi-site, Azure landing zones, Terraform across 2,500+ subscriptions, AI-assisted automation initiative.
 - Wolters Kluwer (Aug 2022 – Mar 2024, Pune) — Associate. Splunk, Azure, and cloud governance foundations.
-- Colgate Global Business Services (Aug 2021 – Jul 2022, Mumbai) — 20,000+ Windows endpoints across 79 factories in 70 countries.
+- Colgate-Palmolive (Aug 2021 – Jul 2022, Mumbai) — End User Computing Technical Specialist. 20,000+ Windows endpoints across 79 factories in 70 countries.
 
 ## Contact
 
@@ -78,8 +83,8 @@
 - LinkedIn: [linkedin.com/in/i-ankitkumar](https://www.linkedin.com/in/i-ankitkumar)
 - GitHub: [github.com/i-ankitkumar](https://github.com/i-ankitkumar)
 - Resume: [resume.pdf](https://iankitkumar.in/resume.pdf?v=__RESUME_HASH__)
-- Languages: English (C1, fluent), Hindi (native), Marathi (professional), German (A2, basic)
-- Status: Open to software & AI engineering roles in Germany. Relocating from India.
+- Languages: English (C1, fluent), Hindi (native), Marathi (professional), German (A1, A2 in progress)
+- Status: Open to DevOps, Cloud & SRE roles in Germany. Relocating from India.
 
 ## Optional
 

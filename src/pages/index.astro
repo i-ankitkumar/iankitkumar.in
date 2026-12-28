@@ -258,23 +258,25 @@ const railElsewhere = [
         <p class="led-eyebrow">Infrastructure engineer · {SITE.locationShort}</p>
 
         <h1 class="led-display" id="overview-heading">
-          Platform engineer building AI tooling
+          I build small deterministic tools for infrastructure
         </h1>
 
         <p class="led-lede">
-          Five years in infrastructure, four of them at Wolters Kluwer: Splunk, Azure,
-          AWS, Terraform, and lately MCP servers and LLM pipelines that let teams
-          query those systems directly.
+          Five years in enterprise infrastructure, four of them at Wolters Kluwer:
+          Splunk, Azure, AWS and Terraform. Now I build small deterministic tools for
+          it, and write about what they teach me about AI.
         </p>
 
         <div class="led-facts">
           <span><b>{SITE.role}</b></span>
-          <span class="led-dot" aria-hidden="true">·</span>
+          <span class="led-dot" aria-hidden="true">·</span>{' '}
           {SITE.languages.split(' · ').map((lang, i, arr) => (
-            <span class="led-fact-lang">
-              {lang}
-              {i < arr.length - 1 && <span class="led-dot" aria-hidden="true"> ·</span>}
-            </span>
+            <>
+              <span class="led-fact-lang">{lang}</span>
+              {i < arr.length - 1 && (
+                <>{' '}<span class="led-dot" aria-hidden="true">·</span>{' '}</>
+              )}
+            </>
           ))}
         </div>
 
@@ -375,7 +377,7 @@ const railElsewhere = [
           <p>
             Five years on platforms that have to stay up, mostly at Wolters Kluwer in Pune:
             Splunk multi-site clusters, Azure landing zones, Terraform at scale, and the
-            runbooks that stop surprise incidents. Before that, Colgate GBS — a global
+            runbooks that stop surprise incidents. Before that, Colgate-Palmolive — a global
             Windows estate across every timezone I could work in, and a lot of zero-day
             patch cycles.
           </p>
@@ -394,7 +396,7 @@ const railElsewhere = [
             MCP-and-shared-memory primitives as the WK work, just with more agents on a
             personal workstation.
           </p>
-          <p>Platform engineering is what I'm bringing. Software and AI engineering is where I'm going.</p>
+          <p>Where a wrong answer is expensive, decide deterministically and let the model only explain. Where the output is a suggestion a human will read anyway, let the model write it.</p>
         </div>
       </section>
 

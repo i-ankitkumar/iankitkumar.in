@@ -11,22 +11,22 @@ web
 The portfolio serves three layered audiences. A visitor should self-select into the right depth within five seconds, then get richer content if they stay.
 
 - **Primary: technical recruiters and hiring managers in Germany and the EU.** Scanning a GitHub profile README or landing on iankitkumar.in during a sourcing pass. They want a fast yes/no on fit: location, relocation status, stack, seniority, contact.
-- **Secondary: software and AI engineering hiring managers.** Dig past the first fold for evidence of scope, scale, and recent work. Want credible claims, easy access to deeper material, and a sense of whether the candidate can ship.
+- **Secondary: DevOps, Cloud and SRE hiring managers in Germany.** Dig past the first fold for evidence of scope, scale, and recent work. Want credible claims, easy access to deeper material, and a sense of whether the candidate can ship.
 - **Tertiary: peers in DevOps, SRE, MLOps, and AI-engineering communities.** Visiting for reasons other than hiring: project interest, voice, taste, conversation starters.
 
 Decision shape the design must protect: the first five seconds answer the recruiter's question; the rest serves managers and peers without contradicting the first impression.
 
 ## Product Purpose
 
-Ankit Kumar's personal site and GitHub profile presence. It communicates an **infrastructure engineer transitioning into software and AI engineering**, anchored in real Splunk, Azure, AWS, Terraform, MCP, and AI-powered security work, and routes interested visitors to the right follow-up surface (resume, GitHub, LinkedIn, blog).
+Ankit Kumar's personal site and GitHub profile presence. It communicates an **infrastructure engineer who builds small deterministic tools for infrastructure**, anchored in real Splunk, Azure, AWS, Terraform, MCP, and AI-powered security work, and routes interested visitors to the right follow-up surface (resume, GitHub, LinkedIn, blog).
 
-Success looks like: a recruiter or manager can confirm fit (Pune, relocating to Germany, Splunk multi-site + Azure + AWS + Terraform + MCP, comfortable with software and AI engineering crossover) from the profile alone, without needing to ask. Failure looks like: a visitor leaves unsure of location, relocation status, or how to make contact.
+Success looks like: a recruiter or manager can confirm fit (Pune, relocating to Germany, Splunk multi-site + Azure + AWS + Terraform, open to DevOps/Cloud/SRE roles, six open-source tools) from the profile alone, without needing to ask. Failure looks like: a visitor leaves unsure of location, relocation status, or how to make contact.
 
 ## Positioning
 
 Layered, with a deliberate order:
 
-1. **Infrastructure engineer → software & AI engineering.** This is the lead. The "becoming" arrow is the brand. Built on real production ownership at Wolters Kluwer (Splunk multi-site, Azure, Terraform, CI/CD) and real software/AI work in the open (MCP servers, AI-assisted Splunk tooling, ML security research).
+1. **I build small deterministic tools for infrastructure.** This is the lead. Where a wrong answer is expensive, rules decide and the model only explains. Built on real production ownership at Wolters Kluwer (Splunk multi-site, Azure, Terraform, CI/CD) and six open-source MIT tools (tfscan, incidentlens, policyrag, azpipegen, n8n hub, kittybot).
 2. **Reliability + operability in the bones.** Defined RPO/RTO, audit-ready telemetry, change control that doesn't fight the team. These are the boring skills that matter in production and that the new direction inherits, not replaces.
 3. **One identity, three surfaces.** The career arc is the story; each surface renders it in its own idiom — the profile card in a terminal register, the portfolio site in a typographic register, the blog in its own theme. The claim set and the voice stay identical.
 
@@ -99,7 +99,7 @@ The product ships across three repos. They share the audience, positioning, evid
 **Deliberately undecided (do not invent in future work):**
 
 - A second person (partner) in the bio; the CV mentions relocating with partner, but the site stays single-subject.
-- Conference talks, awards, press, named clients beyond Wolters Kluwer and Colgate GBS.
+- Conference talks, awards, press, named clients beyond Wolters Kluwer and Colgate-Palmolive.
 - Testimonials, case studies with real screenshots, or quantified impact claims not already on the CV.
 - Pricing / availability windows / response-time SLAs.
 - A native iOS or Android app.
@@ -122,7 +122,7 @@ The product ships across three repos. They share the audience, positioning, evid
 - `public/photo.jpg` — the photo (copied from the live repo).
 - Live surfaces: `github.com/i-ankitkumar` (profile README), `iankitkumar.in` (deeper site), `blog.iankitkumar.in` (writing).
 
-**Absences future work must not fabricate:** case studies with screenshots, named employers beyond Wolters Kluwer and Colgate GBS, named clients, named scale (requests/sec, user counts, cost savings) beyond what the CV already states, awards beyond `Star Performer (Q1 2023)` and `WK ARC certification`, conference talks, press.
+**Absences future work must not fabricate:** case studies with screenshots, named employers beyond Wolters Kluwer and Colgate-Palmolive, named clients, named scale (requests/sec, user counts, cost savings) beyond what the CV already states, awards beyond `Star Performer (Q1 2023)` and `WK ARC certification`, conference talks, press.
 
 ## Product Principles
 
